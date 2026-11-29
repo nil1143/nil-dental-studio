@@ -18,7 +18,7 @@ export const env = {
   },
   /**
    * Prefer a restricted key (`rk_test_`) with Checkout Sessions: write and
-   * Refunds: write — nothing here needs a full secret key.
+   * Charges and Refunds: write (refunds need it) — nothing here needs a full secret key.
    *
    * Test mode only: the deployed clinic site is a demo that must never take a
    * real payment, so a live key is refused wherever it would be used.

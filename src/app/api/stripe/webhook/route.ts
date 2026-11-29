@@ -2,12 +2,13 @@ import type Stripe from "stripe";
 import { releaseCheckoutSession } from "@/lib/appointments";
 import { fulfillCheckoutSession, isEventProcessed, recordEvent } from "@/lib/checkout";
 import { env } from "@/lib/env";
+import { describeError } from "@/lib/log-error";
 import { getStripe } from "@/lib/stripe";
 
 /*
  * Stripe webhook. Authenticated only by its signature (outside proxy.ts, no session). Every handler
  * is idempotent, so a duplicate delivery is harmless; stripe_events only skips the repeat work and is
- * written after success, so a failure returns 500 and Stripe retries. Logs carry event ids only.
+ * written after success, so a failure returns 500 and Stripe retries. Logs carry event ids and error codes only.
  */
 export async function POST(request: Request) {
   const body = await request.text();
@@ -36,8 +37,8 @@ export async function POST(request: Request) {
     }
     await recordEvent(event);
     return new Response(null, { status: 200 });
-  } catch {
-    console.error(`stripe webhook: handling ${event.type} ${event.id} failed`);
+  } catch (error) {
+    console.error(`stripe webhook: handling ${event.type} ${event.id} failed: ${describeError(error)}`);
     return new Response("Handler failed", { status: 500 });
   }
 }
