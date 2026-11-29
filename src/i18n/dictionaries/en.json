@@ -171,12 +171,39 @@
     "nameLabel": "Name",
     "emailLabel": "Email",
     "signOut": "Sign out",
-    "signingOut": "Signing out…"
+    "signingOut": "Signing out…",
+    "appointmentsTitle": "Your visits",
+    "noAppointments": "You have no upcoming or past visits booked online yet.",
+    "statusConfirmed": "Confirmed",
+    "statusPending": "Payment in progress",
+    "bookingConfirmed": "Payment received. Your visit is confirmed.",
+    "bookingProcessing": "Your payment is being processed. Your visit appears here as confirmed once it completes.",
+    "bookingRefunded": "Your payment arrived after the time you chose was taken, so we have refunded it in full. Please book another time."
   },
   "admin": {
     "eyebrow": "Admin",
     "title": "Clinic admin",
-    "lead": "Signed in as {name}. Admin tools arrive with booking.",
+    "lead": "Signed in as {name}. Admin tools arrive later.",
     "loading": "Loading…"
+  },
+  "booking": {
+    "metaTitle": "Book {name} · Nil Dental Studio",
+    "back": "Back to {name}",
+    "eyebrow": "Book a visit",
+    "lead": "Choose a day and a start time. You pay the full price of {price} securely with Stripe, and the time is held for you for 30 minutes while you pay.",
+    "loading": "Loading free times…",
+    "daysLabel": "Choose a day",
+    "timesLabel": "Free start times on {date}",
+    "noTimes": "There are no free times on this day. Please choose another day.",
+    "closed": "Closed",
+    "timeAction": "Book {time}, then pay",
+    "pending": "Opening payment…",
+    "checkoutItem": "Visit at Nil Dental Studio · {when}",
+    "errors": {
+      "invalid": "That time could not be booked. Please choose again.",
+      "unavailable": "This service cannot be booked online at the moment.",
+      "slotTaken": "Sorry, that time was just taken. Please choose another one.",
+      "paymentUnavailable": "We could not open the payment page. Please try again in a moment."
+    }
   }
 }

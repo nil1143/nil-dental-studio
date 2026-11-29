@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { clinicTimeToInstant, isClinicDate, isoDayOfWeek, toClinicWallClock } from "./clinic-time";
+import { addClinicDays, clinicTimeToInstant, isClinicDate, isoDayOfWeek, toClinicWallClock } from "./clinic-time";
 
 const iso = (date: string, time: string) => clinicTimeToInstant(date, time).toISOString();
 
@@ -67,4 +67,18 @@ test("isClinicDate", () => {
     assert.equal(isClinicDate(bad), false, bad);
   }
   assert.equal(isClinicDate("2028-02-29"), true);
+});
+
+describe("addClinicDays", () => {
+  test("crosses month and year ends and leap days", () => {
+    assert.equal(addClinicDays("2026-11-30", 1), "2026-12-01");
+    assert.equal(addClinicDays("2026-12-31", 1), "2027-01-01");
+    assert.equal(addClinicDays("2028-02-28", 1), "2028-02-29");
+    assert.equal(addClinicDays("2026-03-01", -1), "2026-02-28");
+  });
+
+  test("is calendar arithmetic, unaffected by DST changeovers", () => {
+    assert.equal(addClinicDays("2026-03-28", 2), "2026-03-30");
+    assert.equal(addClinicDays("2026-10-24", 2), "2026-10-26");
+  });
 });

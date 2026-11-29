@@ -17,11 +17,11 @@ export const env = {
     return required("BETTER_AUTH_URL");
   },
   /**
-   * Prefer a restricted key (`rk_`) scoped to writing Checkout Sessions and
-   * reading PaymentIntents — nothing here needs a full secret key.
+   * Prefer a restricted key (`rk_test_`) with Checkout Sessions: write and
+   * Refunds: write — nothing here needs a full secret key.
    *
-   * Test mode only: the deployed store is a portfolio demo that must never
-   * take a real payment, so a live key is refused wherever it would be used.
+   * Test mode only: the deployed clinic site is a demo that must never take a
+   * real payment, so a live key is refused wherever it would be used.
    */
   get STRIPE_SECRET_KEY() {
     const key = required("STRIPE_SECRET_KEY");

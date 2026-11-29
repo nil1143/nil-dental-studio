@@ -95,3 +95,10 @@ export function clinicTimeToInstant(date: ClinicDate, time: WallTime): Date {
   if (matches.length === 0) throw new RangeError(`${date} ${time} does not exist in ${CLINIC_TIME_ZONE}`);
   return new Date(Math.min(...matches));
 }
+
+/** The clinic date `days` calendar days after `date` (negative goes back). Calendar arithmetic only. */
+export function addClinicDays(date: ClinicDate, days: number): ClinicDate {
+  const { year, month, day } = requireDate(date);
+  const next = new Date(Date.UTC(year, month - 1, day + days));
+  return `${pad(next.getUTCFullYear(), 4)}-${pad(next.getUTCMonth() + 1)}-${pad(next.getUTCDate())}`;
+}
