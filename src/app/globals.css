@@ -265,6 +265,24 @@
   }
 }
 
+/* Site navigation item (header, menus): small tracked capitals that warm to primary when current or open. */
+@utility nav-link {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  transition: color 200ms var(--ease-calm);
+
+  &:hover,
+  &[aria-current],
+  &[aria-expanded="true"] {
+    color: var(--color-primary);
+  }
+}
+
 /* ---------- Buttons: `btn` + one variant ---------- */
 
 @utility btn {
@@ -319,6 +337,59 @@
   &:hover {
     border-color: var(--color-ink);
     background-color: rgb(31 42 44 / 0.04);
+  }
+}
+
+/*
+ * Selectable tile (a booking day, a start time). Selected follows aria-current on a link or a checked
+ * radio inside a label; the radio is visually hidden, so the tile carries its focus ring.
+ */
+@utility chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem; /* 44px touch target */
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-calm),
+    border-color 200ms var(--ease-calm),
+    color 200ms var(--ease-calm);
+
+  &:hover {
+    border-color: var(--color-ink);
+  }
+
+  &[aria-current],
+  &:has(:checked) {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  &[aria-disabled="true"],
+  &:has(:disabled) {
+    background-color: transparent;
+    border-style: dashed;
+    color: var(--color-ink-muted);
+    cursor: not-allowed;
+  }
+
+  &[aria-disabled="true"] {
+    pointer-events: none;
   }
 }
 

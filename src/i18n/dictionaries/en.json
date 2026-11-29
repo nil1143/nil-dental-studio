@@ -19,9 +19,65 @@
       "Saturday",
       "Sunday"
     ],
+    "logo": {
+      "name": "Nil",
+      "descriptor": "Dental Studio"
+    },
     "nav": {
+      "label": "Main",
+      "ourStory": "Our story",
       "services": "Services",
-      "account": "Your account"
+      "allServices": "All services",
+      "contact": "Contact",
+      "account": "Account",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "footer": {
+      "tagline": "Calm, unhurried dental care in Warsaw, with prices shown before you book.",
+      "navLabel": "Footer",
+      "clinicTitle": "Clinic",
+      "openingHours": "Opening hours",
+      "contactTitle": "Contact",
+      "copyright": "© Nil Dental Studio",
+      "payments": "Prices in PLN. Payments are handled securely by Stripe."
+    }
+  },
+  "ourStory": {
+    "metaTitle": "Our story · Nil Dental Studio",
+    "metaDescription": "Why we opened a small, unhurried dental studio in Warsaw, and the promises we keep to every patient.",
+    "eyebrow": "Our story",
+    "title": "A small studio built around unhurried care.",
+    "lead": "Nil Dental Studio began with a simple idea: a visit to the dentist should feel calm, clear and fair. Everything here, from how we plan appointments to how we show prices, follows from that.",
+    "imageAlt": "Placeholder image of the clinic's calm waiting area",
+    "story": [
+      "Many people put off the dentist not because of the treatment, but because of everything around it: unclear costs, rushed appointments and explanations that never quite arrive.",
+      "We set up the studio to remove those worries. Appointments are planned with time to talk, prices are published before you book, and you can choose a time and pay online without a phone call.",
+      "We are a small team in Warsaw, and we look after patients in English and Polish."
+    ],
+    "principles": {
+      "eyebrow": "What guides us",
+      "title": "Three promises we keep",
+      "items": [
+        {
+          "title": "Time, not turnover",
+          "body": "We plan fewer appointments a day, so each one has room for questions and a careful explanation."
+        },
+        {
+          "title": "Prices before treatment",
+          "body": "Every service lists its starting price. If your treatment needs more, we agree it with you first."
+        },
+        {
+          "title": "Comfort as standard",
+          "body": "A quiet room, a clear plan and the option to pause at any point. You stay in control of your visit."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "Visit us",
+      "title": "Ready when you are",
+      "lead": "Browse our services, see what each visit costs and book a time that suits you.",
+      "secondary": "Find us"
     }
   },
   "services": {
@@ -172,13 +228,51 @@
     "emailLabel": "Email",
     "signOut": "Sign out",
     "signingOut": "Signing out…",
-    "appointmentsTitle": "Your visits",
-    "noAppointments": "You have no upcoming or past visits booked online yet.",
-    "statusConfirmed": "Confirmed",
-    "statusPending": "Payment in progress",
+    "appointmentsTitle": "My appointments",
+    "timeZoneNote": "All times are clinic time in Warsaw.",
+    "upcomingTitle": "Upcoming",
+    "pastTitle": "Past",
+    "noUpcoming": "You have no upcoming visits.",
+    "noPast": "Your past visits will appear here.",
+    "paymentStatus": {
+      "paid": "Paid",
+      "processing": "Payment in progress",
+      "refunded": "Refunded",
+      "unpaid": "Not paid"
+    },
     "bookingConfirmed": "Payment received. Your visit is confirmed.",
     "bookingProcessing": "Your payment is being processed. Your visit appears here as confirmed once it completes.",
     "bookingRefunded": "Your payment arrived after the time you chose was taken, so we have refunded it in full. Please book another time."
+  },
+  "appointment": {
+    "metaTitle": "Appointment · Nil Dental Studio",
+    "back": "My appointments",
+    "eyebrow": "Appointment",
+    "loading": "Loading your appointment…",
+    "detailsTitle": "Details",
+    "dateLabel": "Date",
+    "timeLabel": "Time",
+    "timeRange": "{start} – {end} (Warsaw time)",
+    "durationLabel": "Duration",
+    "priceLabel": "Price",
+    "paymentLabel": "Payment",
+    "statusLabel": "Status",
+    "bookedLabel": "Booked on",
+    "referenceLabel": "Reference",
+    "visitStatus": {
+      "confirmed": "Confirmed",
+      "pending": "Awaiting payment",
+      "expired": "Not booked",
+      "cancelled": "Cancelled"
+    },
+    "notes": {
+      "processing": "We are holding this time while your payment completes. The visit is confirmed once the payment arrives.",
+      "refunded": "This visit did not go ahead and your payment was refunded in full.",
+      "unpaid": "This visit was cancelled before any payment was taken."
+    },
+    "serviceLink": "About this treatment",
+    "helpTitle": "Need to change or cancel?",
+    "helpBody": "Contact the clinic and we will find another time with you."
   },
   "admin": {
     "eyebrow": "Admin",
@@ -190,13 +284,27 @@
     "metaTitle": "Book {name} · Nil Dental Studio",
     "back": "Back to {name}",
     "eyebrow": "Book a visit",
-    "lead": "Choose a day and a start time. You pay the full price of {price} securely with Stripe, and the time is held for you for 30 minutes while you pay.",
+    "lead": "Choose a day and a start time, check the summary, then pay securely with Stripe.",
     "loading": "Loading free times…",
     "daysLabel": "Choose a day",
     "timesLabel": "Free start times on {date}",
+    "periods": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    },
     "noTimes": "There are no free times on this day. Please choose another day.",
     "closed": "Closed",
-    "timeAction": "Book {time}, then pay",
+    "summaryTitle": "Your visit",
+    "serviceLabel": "Treatment",
+    "dayLabel": "Day",
+    "timeLabel": "Time",
+    "timeNotChosen": "Not chosen yet",
+    "durationLabel": "Duration",
+    "totalLabel": "Total",
+    "submit": "Book and pay",
+    "chooseTimeHint": "Choose a start time to continue.",
+    "holdNote": "We hold the time for you for 30 minutes while you pay. You pay the full price now.",
     "pending": "Opening payment…",
     "checkoutItem": "Visit at Nil Dental Studio · {when}",
     "errors": {

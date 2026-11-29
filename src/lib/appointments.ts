@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, gt, inArray, isNull, lt, lte, or } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lt, lte, or, type SQL } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db } from "@/db";
 import { appointments } from "@/db/schema/booking";
@@ -215,14 +215,23 @@ export async function extendHoldUntilVisitEnds(appointmentId: string, sessionId:
 const fallbackText = alias(serviceTranslations, "fallback_text");
 const localeText = alias(serviceTranslations, "locale_text");
 
-/** The patient's own visits: confirmed ones and pending holds that still hold their slot. Newest first. */
-export async function getPatientAppointments(userId: string, locale: Locale, now: Date) {
-  const rows = await db
+/*
+ * A patient's own appointments. Every query filters by `userId` in SQL, so one patient can never read
+ * another's rows, whatever id the URL carries. Shown: rows holding their slot, cancelled visits, and
+ * rows where money arrived (refunded late payments). Lapsed unpaid holds are noise and stay hidden.
+ */
+function selectPatientAppointments(userId: string, locale: Locale, now: Date, narrowedBy?: SQL) {
+  return db
     .select({
       id: appointments.id,
       status: appointments.status,
       startsAt: appointments.startsAt,
+      endsAt: appointments.endsAt,
       priceCents: appointments.priceCents,
+      createdAt: appointments.createdAt,
+      // Only whether money arrived; the PaymentIntent id itself never leaves the server.
+      paymentReceived: isNotNull(appointments.stripePaymentIntentId).mapWith(Boolean),
+      serviceSlug: services.slug,
       fallbackName: fallbackText.name,
       localizedName: localeText.name,
     })
@@ -230,11 +239,37 @@ export async function getPatientAppointments(userId: string, locale: Locale, now
     .innerJoin(services, eq(services.id, appointments.serviceId))
     .leftJoin(fallbackText, and(eq(fallbackText.serviceId, services.id), eq(fallbackText.locale, defaultLocale)))
     .leftJoin(localeText, and(eq(localeText.serviceId, services.id), eq(localeText.locale, locale)))
-    .where(and(eq(appointments.userId, userId), holdsSlot(now)))
-    .orderBy(desc(appointments.startsAt), asc(appointments.id));
-  return rows.map(({ localizedName, fallbackName, ...row }) => ({
-    ...row,
-    status: row.status as "pending" | "confirmed",
-    serviceName: localizedName ?? fallbackName ?? "",
-  }));
+    .where(
+      and(
+        eq(appointments.userId, userId),
+        or(holdsSlot(now), eq(appointments.status, "cancelled"), isNotNull(appointments.stripePaymentIntentId)),
+        narrowedBy,
+      ),
+    )
+    .$dynamic();
+}
+
+function toPatientAppointment({
+  localizedName,
+  fallbackName,
+  ...row
+}: Awaited<ReturnType<typeof selectPatientAppointments>>[number]) {
+  return { ...row, serviceName: localizedName ?? fallbackName ?? "" };
+}
+
+export type PatientAppointment = ReturnType<typeof toPatientAppointment>;
+
+/** All of the patient's visible appointments, newest first (split them with `splitVisits`). */
+export async function getPatientAppointments(userId: string, locale: Locale, now: Date) {
+  const rows = await selectPatientAppointments(userId, locale, now).orderBy(
+    desc(appointments.startsAt),
+    asc(appointments.id),
+  );
+  return rows.map(toPatientAppointment);
+}
+
+/** One of the patient's own appointments, or null when it does not exist or belongs to someone else. */
+export async function getPatientAppointment(userId: string, appointmentId: string, locale: Locale, now: Date) {
+  const [row] = await selectPatientAppointments(userId, locale, now, eq(appointments.id, appointmentId)).limit(1);
+  return row ? toPatientAppointment(row) : null;
 }

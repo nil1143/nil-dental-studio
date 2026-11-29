@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { TimePicker } from "@/components/booking/time-picker";
+import { TimePicker, type Period } from "@/components/booking/time-picker";
 import { SectionHeading } from "@/components/section-heading";
 import type { Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { getBookableService, getBookableStarts } from "@/lib/appointments";
 import { addClinicDays, isClinicDate, isoDayOfWeek, toClinicWallClock } from "@/lib/clinic-time";
-import { formatClinicDate, formatClockTime, formatPrice } from "@/lib/format";
+import { formatClinicDate, formatClinicDateParts, formatClockTime, formatPrice } from "@/lib/format";
 import { getService, getServiceSlugs } from "@/lib/services";
 import { requireUser } from "@/lib/session";
 import { getWorkingHours } from "@/lib/working-hours";
@@ -39,23 +39,24 @@ export default async function BookPage({ params, searchParams }: Props) {
 
   return (
     <section aria-labelledby="booking-title" className="pt-10 pb-(--section-space) md:pt-16">
-      <div className="shell-narrow">
+      <div className="shell">
         <Link href={`/${locale}/services/${slug}`} className="link text-small text-ink-muted">
           <span aria-hidden="true">← </span>
           {fill(t.back, { name: service.name })}
         </Link>
         <div className="mt-10">
-          <SectionHeading
-            as="h1"
-            id="booking-title"
-            eyebrow={t.eyebrow}
-            title={service.name}
-            lead={fill(t.lead, { price: formatPrice(service.priceCents, locale) })}
-          />
+          <SectionHeading as="h1" id="booking-title" eyebrow={t.eyebrow} title={service.name} lead={t.lead} />
         </div>
         {/* Session and availability are per request and uncached, so they stream in here. */}
         <Suspense fallback={<p className="mt-10 text-ink-muted">{t.loading}</p>}>
-          <BookingSlots locale={locale} slug={slug} searchParams={searchParams} dict={t} />
+          <BookingSlots
+            locale={locale}
+            slug={slug}
+            searchParams={searchParams}
+            serviceName={service.name}
+            durationFormat={dict.services.duration}
+            dict={t}
+          />
         </Suspense>
       </div>
     </section>
@@ -66,11 +67,15 @@ async function BookingSlots({
   locale,
   slug,
   searchParams,
+  serviceName,
+  durationFormat,
   dict,
 }: {
   locale: Locale;
   slug: string;
   searchParams: Props["searchParams"];
+  serviceName: string;
+  durationFormat: string;
   dict: Dictionary["booking"];
 }) {
   await requireUser(locale, `/services/${slug}/book`);
@@ -94,52 +99,82 @@ async function BookingSlots({
   if (!selected) return <p className="mt-10 text-ink-muted">{dict.noTimes}</p>;
 
   const starts = await getBookableStarts(service, selected.date, now);
-  const slots = starts.map((start) => ({ startsAt: start.toISOString(), label: formatClockTime(start, locale) }));
+  const slots = starts.map((start) => ({
+    startsAt: start.toISOString(),
+    label: formatClockTime(start, locale),
+    period: periodOf(start),
+  }));
+  const day = formatClinicDate(selected.date, locale);
 
   return (
-    <div className="mt-10 grid gap-10">
-      <nav aria-labelledby="booking-days">
-        <h2 id="booking-days" className="label">
-          {dict.daysLabel}
-        </h2>
-        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {days.map((day) => {
-            const label = formatClinicDate(day.date, locale);
-            if (!day.open) {
+    <div className="mt-10">
+      <TimePicker
+        key={selected.date}
+        locale={locale}
+        slug={slug}
+        heading={fill(dict.timesLabel, { date: day })}
+        slots={slots}
+        summary={{
+          service: serviceName,
+          day,
+          duration: fill(durationFormat, { minutes: service.durationMinutes }),
+          price: formatPrice(service.priceCents, locale),
+        }}
+        dict={dict}
+      >
+        <nav aria-labelledby="booking-days">
+          <h2 id="booking-days" className="label">
+            {dict.daysLabel}
+          </h2>
+          <ul className="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2">
+            {days.map((d) => {
+              const { weekday, day: dayOfMonth, month } = formatClinicDateParts(d.date, locale);
+              const content = (
+                <>
+                  <span className="text-eyebrow uppercase">{weekday}</span>
+                  <span className="mt-1 font-display text-h3 tabular-nums">{dayOfMonth}</span>
+                  {d.open ? (
+                    <span className="text-eyebrow">{month}</span>
+                  ) : (
+                    // "Closed" does not fit a phone-width tile; the dash and dashed border show it.
+                    <span className="text-eyebrow">
+                      <span aria-hidden="true">–</span>
+                      <span className="sr-only">{dict.closed}</span>
+                    </span>
+                  )}
+                </>
+              );
+              if (!d.open) {
+                return (
+                  <li key={d.date}>
+                    <span aria-disabled="true" className="chip py-2.5">
+                      {content}
+                    </span>
+                  </li>
+                );
+              }
               return (
-                <li key={day.date}>
-                  <span aria-disabled="true" className="btn btn-secondary w-full px-3">
-                    {label} · {dict.closed}
-                  </span>
+                <li key={d.date}>
+                  <Link
+                    href={`/${locale}/services/${slug}/book?date=${d.date}`}
+                    aria-current={d.date === selected.date ? "date" : undefined}
+                    scroll={false}
+                    className="chip py-2.5"
+                  >
+                    {content}
+                  </Link>
                 </li>
               );
-            }
-            const current = day.date === selected.date;
-            return (
-              <li key={day.date}>
-                <Link
-                  href={`/${locale}/services/${slug}/book?date=${day.date}`}
-                  aria-current={current ? "date" : undefined}
-                  scroll={false}
-                  className={`btn w-full px-3 ${current ? "btn-primary" : "btn-secondary"}`}
-                >
-                  {label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-      <div className="card p-6 md:p-8">
-        <TimePicker
-          key={selected.date}
-          locale={locale}
-          slug={slug}
-          heading={fill(dict.timesLabel, { date: formatClinicDate(selected.date, locale) })}
-          slots={slots}
-          dict={dict}
-        />
-      </div>
+            })}
+          </ul>
+        </nav>
+      </TimePicker>
     </div>
   );
+}
+
+// Groups the time list; read on the clinic's clock.
+function periodOf(start: Date): Period {
+  const hour = Number(toClinicWallClock(start).time.slice(0, 2));
+  return hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening";
 }
