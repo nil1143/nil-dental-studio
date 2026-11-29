@@ -66,10 +66,9 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
                   </dd>
                 </div>
               </dl>
-              {/* Booking is not built yet: this button intentionally does nothing. */}
-              <button type="button" className="btn btn-primary mt-7 w-full">
+              <Link href={`/${locale}/services/${service.slug}/book`} className="btn btn-primary mt-7 w-full">
                 {common.bookVisit}
-              </button>
+              </Link>
             </div>
           </aside>
 

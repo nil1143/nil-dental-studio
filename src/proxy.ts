@@ -15,8 +15,8 @@ function preferredLocale(header: string | null): Locale {
   return match ? (match.base as Locale) : defaultLocale;
 }
 
-// /{locale}/account/** and /{locale}/admin/** need a signed-in user.
-const protectedPath = new RegExp(`^/(${locales.join("|")})/(account|admin)(/|$)`);
+// /{locale}/account/**, /{locale}/admin/** and /{locale}/services/{slug}/book need a signed-in user.
+const protectedPath = new RegExp(`^/(${locales.join("|")})/(account|admin|services/[^/]+/book)(/|$)`);
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

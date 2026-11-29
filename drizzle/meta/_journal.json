@@ -22,6 +22,20 @@
       "when": 1795818458700,
       "tag": "0002_auth",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795959253344,
+      "tag": "0003_booking",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795959255102,
+      "tag": "0004_appointments_no_overlap",
+      "breakpoints": true
     }
   ]
 }

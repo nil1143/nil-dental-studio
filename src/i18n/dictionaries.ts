@@ -45,4 +45,7 @@ export const getLocale = async (): Promise<Locale> => {
   return locale;
 };
 
-export const getDictionary = async () => dictionaries[await getLocale()]();
+export const getDictionary = async () => getDictionaryFor(await getLocale());
+
+// Server Actions and Route Handlers: they receive the locale explicitly and validate it with hasLocale.
+export const getDictionaryFor = (locale: Locale) => dictionaries[locale]();
