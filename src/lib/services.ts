@@ -41,6 +41,9 @@ function toService({ service, fallback, localized }: Awaited<ReturnType<typeof s
 
 export type Service = ReturnType<typeof toService>;
 
+// How many services (the first by sort order) the homepage section and the header menu feature.
+export const FEATURED_SERVICES = 3;
+
 export async function getServices(locale: Locale): Promise<Service[]> {
   "use cache";
   cacheLife("minutes");

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { AppointmentList } from "@/components/account/appointment-list";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { SectionHeading } from "@/components/section-heading";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { getPatientAppointments } from "@/lib/appointments";
-import { formatPrice, formatVisitTime } from "@/lib/format";
+import { splitVisits } from "@/lib/patient-visits";
 import { requireUser } from "@/lib/session";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -45,10 +46,12 @@ async function AccountDetails({
   searchParams: PageProps<"/[lang]/account">["searchParams"];
 }) {
   const user = await requireUser(locale, "/account");
+  const now = new Date();
   const [{ booking }, appointments] = await Promise.all([
     searchParams,
-    getPatientAppointments(user.id, locale, new Date()),
+    getPatientAppointments(user.id, locale, now),
   ]);
+  const { upcoming, past } = splitVisits(appointments, now);
   const notice = typeof booking === "string" && booking in bookingNotice
     ? dict[bookingNotice[booking as keyof typeof bookingNotice]]
     : null;
@@ -65,24 +68,25 @@ async function AccountDetails({
         <h2 id="account-appointments" className="text-h3">
           {dict.appointmentsTitle}
         </h2>
-        {appointments.length === 0 ? (
-          <p className="mt-4 text-ink-muted">{dict.noAppointments}</p>
-        ) : (
-          <ul className="mt-6 grid gap-4">
-            {appointments.map((a) => (
-              <li key={a.id} className="card grid gap-2 p-5 sm:grid-cols-[1fr_auto] sm:items-baseline md:p-6">
-                <div>
-                  <p className="item-title">{a.serviceName}</p>
-                  <p className="mt-1 text-ink-muted">{formatVisitTime(a.startsAt, locale)}</p>
-                </div>
-                <div className="text-small sm:text-right">
-                  <p className="font-medium">{a.status === "confirmed" ? dict.statusConfirmed : dict.statusPending}</p>
-                  <p className="mt-1 text-ink-muted">{formatPrice(a.priceCents, locale)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+        <p className="mt-2 text-small text-ink-muted">{dict.timeZoneNote}</p>
+        <div className="mt-6 grid gap-8">
+          <AppointmentList
+            id="appointments-upcoming"
+            title={dict.upcomingTitle}
+            empty={dict.noUpcoming}
+            appointments={upcoming}
+            locale={locale}
+            dict={dict}
+          />
+          <AppointmentList
+            id="appointments-past"
+            title={dict.pastTitle}
+            empty={dict.noPast}
+            appointments={past}
+            locale={locale}
+            dict={dict}
+          />
+        </div>
       </section>
 
       <div className="card grid gap-8 p-6 md:p-8">

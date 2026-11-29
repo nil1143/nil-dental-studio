@@ -21,6 +21,11 @@ export function formatVisitTime(instant: Date, locale: Locale): string {
   }).format(instant);
 }
 
+// The clinic calendar day an instant falls on, written out: "Tuesday 1 December 2026".
+export function formatVisitDate(instant: Date, locale: Locale): string {
+  return new Intl.DateTimeFormat(intlLocale[locale], { timeZone: CLINIC_TIME_ZONE, dateStyle: "full" }).format(instant);
+}
+
 export function formatClockTime(instant: Date, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale[locale], { timeZone: CLINIC_TIME_ZONE, timeStyle: "short" }).format(
     instant,
@@ -35,4 +40,12 @@ export function formatClinicDate(date: ClinicDate, locale: Locale): string {
     day: "numeric",
     month: "short",
   }).format(new Date(`${date}T12:00:00Z`));
+}
+
+// The same date split for a calendar tile: { weekday: "Tue", day: "1", month: "Dec" }.
+export function formatClinicDateParts(date: ClinicDate, locale: Locale) {
+  const noon = new Date(`${date}T12:00:00Z`);
+  const part = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(intlLocale[locale], { timeZone: "UTC", ...options }).format(noon);
+  return { weekday: part({ weekday: "short" }), day: part({ day: "numeric" }), month: part({ month: "short" }) };
 }

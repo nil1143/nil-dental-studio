@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Newsreader } from "next/font/google";
 import { locales } from "@/i18n/config";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import "../globals.css";
@@ -34,6 +35,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html
       lang={locale}
       className={`${newsreader.variable} ${dmSans.variable} h-full antialiased`}
+      // Next 16 keeps CSS smooth scrolling during route changes unless told otherwise; without this the
+      // scroll to the top of a new page animates while it streams in and stops part-way down.
+      data-scroll-behavior="smooth"
     >
       <body className="flex min-h-full flex-col">
         <a
@@ -46,6 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <main id="main" className="flex-1">
           {children}
         </main>
+        <SiteFooter locale={locale} dict={dict.common} />
       </body>
     </html>
   );
