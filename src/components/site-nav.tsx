@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
-import type { Locale } from "@/i18n/config";
+import { localeNames, locales, type Locale } from "@/i18n/config";
+import { switchLocale } from "@/i18n/locale-paths";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type NavService = { slug: string; name: string };
@@ -127,6 +128,7 @@ export function SiteNavView({ locale, dict, bookVisit, services, pathname }: Sit
       </nav>
 
       <div className="ml-auto flex items-center gap-2 lg:ml-0 lg:gap-6">
+        <LocaleSwitch locale={locale} pathname={pathname} label={dict.language} />
         {/* Static link: signed-out visitors are sent on to sign-in. */}
         <Link
           href={href.account}
@@ -196,6 +198,52 @@ export function SiteNavView({ locale, dict, bookVisit, services, pathname }: Sit
         </nav>
       </div>
     </>
+  );
+}
+
+/*
+ * EN / PL: the same page in the other locale. The href comes from the pathname (so it works before
+ * hydration and without JS); on click it is rebuilt from the live URL, which also carries the query
+ * (booking day and time, ?next=) and the hash. Another root layout means a full load, so a plain <a>.
+ */
+function LocaleSwitch({ locale, pathname, label }: { locale: Locale; pathname: string; label: string }) {
+  return (
+    <ul aria-label={label} className="flex items-center">
+      {locales.map((target, index) => {
+        const name = (
+          <>
+            <span aria-hidden="true">{target}</span>
+            <span className="sr-only">{localeNames[target]}</span>
+          </>
+        );
+        return (
+          <li key={target} lang={target} className="flex items-center">
+            {index > 0 && (
+              <span aria-hidden="true" className="text-ink-muted">
+                /
+              </span>
+            )}
+            {target === locale ? (
+              <span aria-current="true" className="nav-link inline-flex min-h-11 items-center px-1.5">
+                {name}
+              </span>
+            ) : (
+              <a
+                href={switchLocale(pathname || `/${locale}`, locale, target)}
+                hrefLang={target}
+                onClick={(event) => {
+                  const { pathname, search, hash } = window.location;
+                  event.currentTarget.href = switchLocale(pathname + search + hash, locale, target);
+                }}
+                className="nav-link inline-flex min-h-11 items-center px-1.5"
+              >
+                {name}
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

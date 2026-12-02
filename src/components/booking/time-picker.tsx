@@ -21,6 +21,7 @@ export function TimePicker({
   slug,
   heading,
   slots,
+  initialStart,
   summary,
   dict,
   children,
@@ -29,15 +30,24 @@ export function TimePicker({
   slug: string;
   heading: string;
   slots: Slot[];
+  initialStart: string | null;
   summary: { service: string; day: string; duration: string; price: string };
   dict: Dictionary["booking"];
   children: ReactNode;
 }) {
   const router = useRouter();
   const [state, formAction, pending] = useActionState<BookingState, FormData>(bookAppointment, null);
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string | null>(initialStart);
   // A refreshed list may no longer hold the chosen time.
   const selected = slots.find((slot) => slot.startsAt === chosen) ?? null;
+
+  // The choice is mirrored in the URL (no navigation), so the language switch and a reload keep it.
+  function choose(startsAt: string) {
+    setChosen(startsAt);
+    const params = new URLSearchParams(window.location.search);
+    params.set("start", startsAt);
+    window.history.replaceState(null, "", `?${params}`);
+  }
 
   // A refused time may be gone for good: reload the list so it disappears.
   useEffect(() => {
@@ -82,7 +92,7 @@ export function TimePicker({
                               name="startsAt"
                               value={slot.startsAt}
                               checked={slot.startsAt === selected?.startsAt}
-                              onChange={() => setChosen(slot.startsAt)}
+                              onChange={() => choose(slot.startsAt)}
                               disabled={pending}
                               className="sr-only"
                             />

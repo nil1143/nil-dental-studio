@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceList } from "@/components/service-list";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { localeAlternates } from "@/i18n/locale-paths";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { servicesPage } = await getDictionary();
-  return { title: servicesPage.metaTitle, description: servicesPage.metaDescription };
+  const [locale, { servicesPage }] = await Promise.all([getLocale(), getDictionary()]);
+  return {
+    title: servicesPage.metaTitle,
+    description: servicesPage.metaDescription,
+    alternates: localeAlternates(locale, "/services"),
+  };
 }
 
 export default async function ServicesPage() {

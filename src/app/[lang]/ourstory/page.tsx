@@ -3,10 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { localeAlternates } from "@/i18n/locale-paths";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { ourStory } = await getDictionary();
-  return { title: ourStory.metaTitle, description: ourStory.metaDescription };
+  const [locale, { ourStory }] = await Promise.all([getLocale(), getDictionary()]);
+  return {
+    title: ourStory.metaTitle,
+    description: ourStory.metaDescription,
+    alternates: localeAlternates(locale, "/ourstory"),
+  };
 }
 
 export default async function OurStoryPage() {
@@ -17,7 +22,7 @@ export default async function OurStoryPage() {
       <section aria-labelledby="story-title" className="pt-10 pb-(--section-space) md:pt-16">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-7">
-            <SectionHeading as="h1" id="story-title" eyebrow={page.eyebrow} title={page.title} lead={page.lead} />
+            <SectionHeading as="h2" id="story-title" eyebrow={page.eyebrow} title={page.title} lead={page.lead} />
             <div className="measure mt-8 grid gap-5 border-t border-line pt-8 text-ink-muted">
               {page.story.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
