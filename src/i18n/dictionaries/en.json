@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Nil Dental Studio",
-    "description": "Calm, unhurried dental care. Browse services and book your visit online."
+    "description": "A dental clinic in Lublin: careful treatment, clear prices and online booking."
   },
   "a11y": {
     "skipToContent": "Skip to main content"
@@ -25,16 +25,17 @@
     },
     "nav": {
       "label": "Main",
-      "ourStory": "Our story",
+      "ourStory": "About Us",
       "services": "Services",
       "allServices": "All services",
       "contact": "Contact",
       "account": "Account",
       "openMenu": "Open menu",
-      "closeMenu": "Close menu"
+      "closeMenu": "Close menu",
+      "language": "Language"
     },
     "footer": {
-      "tagline": "Calm, unhurried dental care in Warsaw, with prices shown before you book.",
+      "tagline": "A dental clinic in Lublin. A clear treatment plan and prices shown before you book.",
       "navLabel": "Footer",
       "clinicTitle": "Clinic",
       "openingHours": "Opening hours",
@@ -44,24 +45,24 @@
     }
   },
   "ourStory": {
-    "metaTitle": "Our story · Nil Dental Studio",
-    "metaDescription": "Why we opened a small, unhurried dental studio in Warsaw, and the promises we keep to every patient.",
-    "eyebrow": "Our story",
-    "title": "A small studio built around unhurried care.",
-    "lead": "Nil Dental Studio began with a simple idea: a visit to the dentist should feel calm, clear and fair. Everything here, from how we plan appointments to how we show prices, follows from that.",
+    "metaTitle": "About Us · Nil Dental Studio",
+    "metaDescription": "A small dental clinic in Lublinwhere you know the plan and the cost before treatment, and the rules we keep.",
+    "eyebrow": "About Us",
+    "title": "We care not only about your dental health, but also about your comfort and peace of mind throughout every visit.",
+    "lead": "We've built a clinic where you can walk through the door knowing you're in good hands—no matter your age or past dental experiences.",
     "imageAlt": "Placeholder image of the clinic's calm waiting area",
     "story": [
-      "Many people put off the dentist not because of the treatment, but because of everything around it: unclear costs, rushed appointments and explanations that never quite arrive.",
-      "We set up the studio to remove those worries. Appointments are planned with time to talk, prices are published before you book, and you can choose a time and pay online without a phone call.",
-      "We are a small team in Warsaw, and we look after patients in English and Polish."
+      "We provide comprehensive dental care for both adults and children.",
+      "At Nil Dental Studio, making every appointment as stress-free as possible is our priority. We pair clinical excellence with genuine empathy, and modern technology with a personalized touch.",
+      "Every patient receives attentive, personalized care, with services including: restorative dentistry and cavity treatment, precision root canal therapy, professional dental hygiene and cleanings, thorough diagnostics and consultations in a calm, welcoming setting."
     ],
     "principles": {
       "eyebrow": "What guides us",
-      "title": "Three promises we keep",
+      "title": "Three rules we keep",
       "items": [
         {
-          "title": "Time, not turnover",
-          "body": "We plan fewer appointments a day, so each one has room for questions and a careful explanation."
+          "title": "Only what you need",
+          "body": "We propose only the treatment you really need, and we say plainly what can wait."
         },
         {
           "title": "Prices before treatment",
@@ -69,13 +70,13 @@
         },
         {
           "title": "Comfort as standard",
-          "body": "A quiet room, a clear plan and the option to pause at any point. You stay in control of your visit."
+          "body": "A quiet room, a clear plan and a break whenever you need one. Nothing happens without your agreement."
         }
       ]
     },
     "cta": {
       "eyebrow": "Visit us",
-      "title": "Ready when you are",
+      "title": "Book when it suits you",
       "lead": "Browse our services, see what each visit costs and book a time that suits you.",
       "secondary": "Find us"
     }
@@ -98,13 +99,13 @@
     "metaDescription": "Every service we offer, with how long it takes and what it costs, in PLN.",
     "eyebrow": "Services and prices",
     "title": "Our services",
-    "lead": "Each visit lists how long it takes and its starting price in PLN. If your treatment needs more, we explain why and agree the cost with you before we continue."
+    "lead": "Each treatment lists how long it takes and its starting price in PLN. If your treatment turns out to be more complex, we explain why and agree the cost with you before going further."
   },
   "home": {
     "hero": {
-      "eyebrow": "Dental care in Warsaw",
-      "title": "Unhurried dental care, in a room that feels calm.",
-      "lead": "Choose a service, pick a time that suits you and pay securely online. We explain every step before we begin.",
+      "eyebrow": "Dental care in Lublin",
+      "title": "Where your comfort comes first.",
+      "lead": "We pair advanced medical care with genuine attention to every patient.",
       "secondaryCta": "See opening hours",
       "imageAlt": "Placeholder image of a bright, quiet treatment room",
       "assurances": [
@@ -115,49 +116,49 @@
     },
     "services": {
       "eyebrow": "Services",
-      "title": "Care for every stage, from check-ups to implants",
-      "lead": "Every price below is the starting price of the visit. If your treatment needs more, we tell you before we continue.",
+      "title": "From check-ups to implants",
+      "lead": "We use advanced, aesthetic dental materials offering superior bonding and durability, precisely shade-matched to your natural tooth structure.",
       "seeAll": "See all services"
     },
     "steps": {
       "eyebrow": "How a visit works",
-      "title": "Four simple steps, no surprises",
+      "title": "Thoughtful care, at your own pace",
       "items": [
         {
           "title": "Choose your service",
-          "body": "See what each visit includes, how long it takes and what it costs."
+          "body": "Before you schedule, you'll see the full procedure details, duration, and final price."
         },
         {
-          "title": "Pick a time and pay",
-          "body": "Choose a free slot and pay securely online. Your confirmation arrives straight away."
+          "title": "Reserve your spot",
+          "body": "Choose a convenient slot online, complete your payment in advance, get instant confirmation."
         },
         {
-          "title": "Come in and relax",
-          "body": "Arrive a few minutes early. We talk you through everything before any treatment starts."
+          "title": "Come in",
+          "body": "We take the time to examine everything carefully and explain our recommendations. Nothing happens without your go-ahead."
         },
         {
-          "title": "Leave with a plan",
-          "body": "You go home with clear aftercare advice and, if needed, a suggested next visit."
+          "title": "Know what comes next",
+          "body": "After your appointment, you'll get practical guidance for the next few days and an option to book a check-up."
         }
       ]
     },
     "trust": {
       "eyebrow": "Why patients choose us",
-      "title": "Care you can understand and rely on",
-      "lead": "We want every patient to feel informed and at ease, whether it is a routine check-up or your first visit in years.",
+      "title": "Honest, transparent care",
+      "lead": "Whether it's a regular check-up or your first visit in years, we'll give you a clear picture of what needs immediate care and what can wait.",
       "imageAlt": "Placeholder image of the clinic's calm waiting area",
       "items": [
         {
-          "title": "Clear, fixed prices",
+          "title": "Transparent policies & pricing",
           "body": "You see the price before you book, and nothing is added without your agreement."
         },
         {
           "title": "Strict hygiene standards",
-          "body": "Instruments are sterilised for every patient, and single-use items are used wherever possible."
+          "body": "Every instrument is thoroughly sterilized between patients, and disposable supplies are used whenever possible."
         },
         {
-          "title": "Time to ask questions",
-          "body": "Appointments are planned with room to talk, so nobody feels rushed in the chair."
+          "title": "Ask anything",
+          "body": "We explain every stage and show you your X-rays, so you know what you are paying for."
         },
         {
           "title": "Your data stays private",
@@ -171,7 +172,7 @@
       "hoursTitle": "Opening hours",
       "hoursNote": "Urgent appointments are available every day we are open.",
       "closed": "Closed",
-      "timeRange": "{opens} – {closes}",
+      "timeRange": "{opens} - {closes}",
       "locationTitle": "Where to find us",
       "addressLabel": "Address",
       "phoneLabel": "Phone",
@@ -229,7 +230,7 @@
     "signOut": "Sign out",
     "signingOut": "Signing out…",
     "appointmentsTitle": "My appointments",
-    "timeZoneNote": "All times are clinic time in Warsaw.",
+    "timeZoneNote": "All times are clinic time in Lublin.",
     "upcomingTitle": "Upcoming",
     "pastTitle": "Past",
     "noUpcoming": "You have no upcoming visits.",
@@ -252,7 +253,7 @@
     "detailsTitle": "Details",
     "dateLabel": "Date",
     "timeLabel": "Time",
-    "timeRange": "{start} – {end} (Warsaw time)",
+    "timeRange": "{start} - {end} (Warsaw time)",
     "durationLabel": "Duration",
     "priceLabel": "Price",
     "paymentLabel": "Payment",
@@ -313,5 +314,11 @@
       "slotTaken": "Sorry, that time was just taken. Please choose another one.",
       "paymentUnavailable": "We could not open the payment page. Please try again in a moment."
     }
+  },
+  "notFound": {
+    "metaTitle": "Page not found · Nil Dental Studio",
+    "title": "Page not found",
+    "lead": "The page you are looking for does not exist or has moved.",
+    "home": "Go to the home page"
   }
 }

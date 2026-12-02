@@ -4,6 +4,7 @@ import { locales } from "@/i18n/config";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { env } from "@/lib/env";
 import "../globals.css";
 
 // latin-ext carries the Polish diacritics (ą ć ę ł ń ó ś ź ż).
@@ -20,6 +21,8 @@ const dmSans = DM_Sans({
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   return {
+    // Makes the pages' relative canonical and hreflang URLs absolute.
+    metadataBase: new URL(env.APP_URL),
     title: dict.meta.title,
     description: dict.meta.description,
   };

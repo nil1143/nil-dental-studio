@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
+import { localeAlternates } from "@/i18n/locale-paths";
 import { formatPrice } from "@/lib/format";
 import { getService, getServiceSlugs } from "@/lib/services";
 
@@ -18,7 +19,11 @@ export async function generateMetadata({
   const [locale, { slug }, { services }] = await Promise.all([getLocale(), params, getDictionary()]);
   const service = await getService(locale, slug);
   if (!service) return {};
-  return { title: fill(services.detail.metaTitle, { name: service.name }), description: service.description };
+  return {
+    title: fill(services.detail.metaTitle, { name: service.name }),
+    description: service.description,
+    alternates: localeAlternates(locale, `/services/${slug}`),
+  };
 }
 
 export default async function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {

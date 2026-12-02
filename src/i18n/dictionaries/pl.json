@@ -1,9 +1,324 @@
 {
   "meta": {
     "title": "Nil Dental Studio",
-    "description": "Spokojna, niespieszna opieka stomatologiczna. Przejrzyj zabiegi i zarezerwuj wizytę online."
+    "description": "Gabinet stomatologiczny w Lublinie: dokładne leczenie, jasne ceny i rezerwacja online."
   },
   "a11y": {
     "skipToContent": "Przejdź do treści głównej"
+  },
+  "common": {
+    "brand": "Nil Dental Studio",
+    "homeLink": "Nil Dental Studio, strona główna",
+    "bookVisit": "Umów wizytę",
+    "days": [
+      "Poniedziałek",
+      "Wtorek",
+      "Środa",
+      "Czwartek",
+      "Piątek",
+      "Sobota",
+      "Niedziela"
+    ],
+    "logo": {
+      "name": "Nil",
+      "descriptor": "Dental Studio"
+    },
+    "nav": {
+      "label": "Główna",
+      "ourStory": "O nas",
+      "services": "Zabiegi",
+      "allServices": "Wszystkie zabiegi",
+      "contact": "Kontakt",
+      "account": "Konto",
+      "openMenu": "Otwórz menu",
+      "closeMenu": "Zamknij menu",
+      "language": "Język"
+    },
+    "footer": {
+      "tagline": "Gabinet stomatologiczny w Lublinie. Jasny plan leczenia i ceny przed rezerwacją.",
+      "navLabel": "Stopka",
+      "clinicTitle": "Gabinet",
+      "openingHours": "Godziny otwarcia",
+      "contactTitle": "Kontakt",
+      "copyright": "© Nil Dental Studio",
+      "payments": "Ceny w PLN. Płatności bezpiecznie obsługuje Stripe."
+    }
+  },
+  "ourStory": {
+    "metaTitle": "O nas · Nil Dental Studio",
+    "metaDescription": "Mały gabinet stomatologiczny w Lublinie, w którym plan leczenia i koszt znasz przed zabiegiem, oraz zasady, których się trzymamy.",
+    "eyebrow": "O nas",
+    "title": "Dbamy nie tylko o zdrowie Twoich zębów, ale także o komfort i spokój.",
+    "lead": "Tworzymy gabinet, do którego można wejść z poczuciem, że jest się w dobrych rękach, niezależnie od wieku czy wcześniejszych doświadczeń.",
+    "imageAlt": "Zdjęcie poglądowe spokojnej poczekalni gabinetu",
+    "story": [
+      "Oferujemy pełną opiekę stomatologiczną dla dorosłych i dzieci.",
+      "W Nil Dental Studio szczególnie zależy nam, aby wizyty przebiegały w możliwie przyjaznej atmosferze. Łączymy profesjonalizm z empatią, a nowoczesną technologię z indywidualnym podejściem.",
+      "Z troską i uważnością podchodzimy do każdego pacjenta, a nasze usługi obejmują m.in.: leczenie próchnicy i chorób zębów, precyzyjne leczenie kanałowe, zabiegi higienizacyjne, diagnostykę i konsultacje w przyjaznej, spokojnej atmosferze."
+    ],
+    "principles": {
+      "eyebrow": "Czym się kierujemy",
+      "title": "Trzy zasady, których się trzymamy",
+      "items": [
+        {
+          "title": "Tylko to, co potrzebne",
+          "body": "Proponujemy wyłącznie leczenie, którego naprawdę potrzebujesz, i mówimy wprost, co może poczekać."
+        },
+        {
+          "title": "Cena przed leczeniem",
+          "body": "Przy każdym zabiegu podajemy cenę początkową. Jeśli leczenie wymaga więcej, najpierw ustalamy to z Tobą."
+        },
+        {
+          "title": "Komfort w standardzie",
+          "body": "Cichy gabinet, jasny plan i przerwa, kiedy tylko jej potrzebujesz. Nic nie dzieje się bez Twojej zgody."
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "Odwiedź nas",
+      "title": "Umów się, kiedy Ci pasuje",
+      "lead": "Przejrzyj nasze zabiegi, sprawdź koszt każdej wizyty i zarezerwuj dogodny termin.",
+      "secondary": "Jak do nas trafić"
+    }
+  },
+  "services": {
+    "duration": "{minutes} min",
+    "durationLabel": "Czas trwania",
+    "priceLabel": "Cena",
+    "price": "od {price}",
+    "detail": {
+      "metaTitle": "{name} · Nil Dental Studio",
+      "back": "Wszystkie zabiegi",
+      "aboutTitle": "O zabiegu",
+      "expectTitle": "Czego się spodziewać",
+      "summaryTitle": "W skrócie"
+    }
+  },
+  "servicesPage": {
+    "metaTitle": "Zabiegi i ceny · Nil Dental Studio",
+    "metaDescription": "Wszystkie nasze zabiegi wraz z czasem trwania i ceną w PLN.",
+    "eyebrow": "Zabiegi i ceny",
+    "title": "Nasze zabiegi",
+    "lead": "Przy każdym zabiegu znajdziesz czas trwania i cenę „od”. Jeśli leczenie okaże się bardziej złożone, wyjaśnimy dlaczego i ustalimy z Tobą koszt, zanim przejdziemy dalej."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Stomatologia w Lublinie",
+      "title": "Miejsce, w którym liczy się Twój komfort.",
+      "lead": "Nasz gabinet łączy nowoczesne metody leczenia z uważnym podejściem do pacjentów.",
+      "secondaryCta": "Zobacz godziny otwarcia",
+      "imageAlt": "Zdjęcie poglądowe jasnego, cichego gabinetu zabiegowego",
+      "assurances": [
+        "Ceny znasz przed wizytą",
+        "Przyjmujemy 6 dni w tygodniu",
+        "Obsługa po polsku i angielsku"
+      ]
+    },
+    "services": {
+      "eyebrow": "Zabiegi",
+      "title": "Od przeglądu po implanty",
+      "lead": "Stosujemy nowoczesne, estetyczne materiały o doskonałej adhezji i trwałości, precyzyjnie dobierane kolorystycznie do naturalnych tkanek zęba.",
+      "seeAll": "Zobacz wszystkie zabiegi"
+    },
+    "steps": {
+      "eyebrow": "Jak wygląda wizyta",
+      "title": "Krok po kroku, bez pośpiechu",
+      "items": [
+        {
+          "title": "Poznaj zakres i cenę",
+          "body": "Przy każdym zabiegu od razu widzisz jego przebieg, czas trwania oraz ostateczny koszt."
+        },
+        {
+          "title": "Wybierz dogodny termin",
+          "body": "Rezerwujesz termin w kalendarzu online i opłacasz wizytę z góry. Potwierdzenie przychodzi natychmiast."
+        },
+        {
+          "title": "Przyjdź na wizytę",
+          "body": "Zanim zaczniemy leczenie, omawiamy diagnozę i proponujemy dalsze kroki. Nic nie robimy bez Twojej zgody."
+        },
+        {
+          "title": "Zadbaj o dalsze efekty",
+          "body": "Po wizycie dostajesz czytelne wskazówki na kolejne dni oraz propozycję ewentualnej wizyty kontrolnej."
+        }
+      ]
+    },
+    "trust": {
+      "eyebrow": "Dlaczego pacjenci nas wybierają",
+      "title": "Uczciwy plan leczenia",
+      "lead": "Niezależnie od tego, czy przychodzisz na rutynowy przegląd, czy wracasz do dentysty po latach - od razu wiesz, co wymaga pilnej pomocy, a co może poczekać.",
+      "imageAlt": "Zdjęcie poglądowe spokojnej poczekalni gabinetu",
+      "items": [
+        {
+          "title": "Przejrzyste zasady i koszty",
+          "body": "Koszt usługi widzisz przed rezerwacją. Żadnych niespodzianek przy kasie ani zabiegów wykonanych bez wcześniejszej zgody."
+        },
+        {
+          "title": "Najwyższy standard higieny",
+          "body": "Narzędzia sterylizujemy po każdej wizycie, a tam, gdzie to możliwe, używamy akcesoriów jednorazowych."
+        },
+        {
+          "title": "Pytaj o wszystko",
+          "body": "Tłumaczymy każdy etap i wspólnie omawiamy zdjęcia RTG, żebyś rozumiał, skąd bierze się problem i jak go rozwiążemy."
+        },
+        {
+          "title": "Dbamy o Twoje dane",
+          "body": "Prosimy tylko o dane istotne dla Twojego zdrowia i chronimy je zgodnie z przepisami RODO."
+        }
+      ]
+    },
+    "visit": {
+      "eyebrow": "Odwiedź nas",
+      "title": "Godziny otwarcia i lokalizacja",
+      "hoursTitle": "Godziny otwarcia",
+      "hoursNote": "Pilne wizyty są dostępne w każdy dzień, w który jesteśmy otwarci.",
+      "closed": "Nieczynne",
+      "timeRange": "{opens} - {closes}",
+      "locationTitle": "Gdzie nas znaleźć",
+      "addressLabel": "Adres",
+      "phoneLabel": "Telefon",
+      "emailLabel": "E-mail",
+      "directions": "Pięć minut pieszo od najbliższej stacji metra, wejście bez schodów.",
+      "mapAlt": "Mapa poglądowa z lokalizacją gabinetu"
+    }
+  },
+  "auth": {
+    "fields": {
+      "name": "Imię i nazwisko",
+      "email": "E-mail",
+      "password": "Hasło",
+      "passwordHint": "Co najmniej 8 znaków."
+    },
+    "signIn": {
+      "metaTitle": "Logowanie · Nil Dental Studio",
+      "eyebrow": "Pacjenci",
+      "title": "Zaloguj się",
+      "lead": "Zaloguj się, aby rezerwować wizyty i nimi zarządzać.",
+      "submit": "Zaloguj się",
+      "pending": "Logowanie…",
+      "switchPrompt": "Pierwszy raz w Nil Dental Studio?",
+      "switchLink": "Załóż konto"
+    },
+    "signUp": {
+      "metaTitle": "Załóż konto · Nil Dental Studio",
+      "eyebrow": "Pacjenci",
+      "title": "Załóż konto",
+      "lead": "Dzięki kontu umówisz i opłacisz wizytę, a wszystkie terminy będziesz mieć w jednym miejscu.",
+      "submit": "Załóż konto",
+      "pending": "Zakładanie konta…",
+      "switchPrompt": "Masz już konto?",
+      "switchLink": "Zaloguj się"
+    },
+    "errors": {
+      "nameRequired": "Podaj imię i nazwisko.",
+      "emailInvalid": "Podaj prawidłowy adres e-mail.",
+      "passwordRequired": "Podaj hasło.",
+      "passwordTooShort": "Użyj co najmniej 8 znaków.",
+      "passwordTooLong": "Użyj najwyżej 128 znaków.",
+      "invalidCredentials": "Ten adres e-mail i hasło nie pasują do żadnego konta.",
+      "emailTaken": "Konto z tym adresem e-mail już istnieje. Zaloguj się.",
+      "rateLimited": "Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
+  "account": {
+    "metaTitle": "Twoje konto · Nil Dental Studio",
+    "eyebrow": "Pacjenci",
+    "title": "Twoje konto",
+    "loading": "Wczytywanie konta…",
+    "nameLabel": "Imię i nazwisko",
+    "emailLabel": "E-mail",
+    "signOut": "Wyloguj się",
+    "signingOut": "Wylogowywanie…",
+    "appointmentsTitle": "Moje wizyty",
+    "timeZoneNote": "Wszystkie godziny podajemy według czasu warszawskiego.",
+    "upcomingTitle": "Nadchodzące",
+    "pastTitle": "Minione",
+    "noUpcoming": "Nie masz nadchodzących wizyt.",
+    "noPast": "Tutaj pojawią się Twoje minione wizyty.",
+    "paymentStatus": {
+      "paid": "Opłacona",
+      "processing": "Płatność w toku",
+      "refunded": "Zwrócono płatność",
+      "unpaid": "Nieopłacona"
+    },
+    "bookingConfirmed": "Płatność otrzymana. Twoja wizyta jest potwierdzona.",
+    "bookingProcessing": "Płatność jest w trakcie realizacji. Gdy się zakończy, wizyta pojawi się tu jako potwierdzona.",
+    "bookingRefunded": "Płatność dotarła, gdy wybrany termin był już zajęty, więc zwróciliśmy całą kwotę. Wybierz, proszę, inny termin."
+  },
+  "appointment": {
+    "metaTitle": "Wizyta · Nil Dental Studio",
+    "back": "Moje wizyty",
+    "eyebrow": "Wizyta",
+    "loading": "Wczytywanie wizyty…",
+    "detailsTitle": "Szczegóły",
+    "dateLabel": "Data",
+    "timeLabel": "Godzina",
+    "timeRange": "{start} - {end} (czasu warszawskiego)",
+    "durationLabel": "Czas trwania",
+    "priceLabel": "Cena",
+    "paymentLabel": "Płatność",
+    "statusLabel": "Status",
+    "bookedLabel": "Data rezerwacji",
+    "referenceLabel": "Numer rezerwacji",
+    "visitStatus": {
+      "confirmed": "Potwierdzona",
+      "pending": "Oczekuje na płatność",
+      "expired": "Niezarezerwowana",
+      "cancelled": "Odwołana"
+    },
+    "notes": {
+      "processing": "Rezerwujemy ten termin do czasu zakończenia płatności. Wizyta zostanie potwierdzona po jej otrzymaniu.",
+      "refunded": "Ta wizyta się nie odbyła, a płatność została zwrócona w całości.",
+      "unpaid": "Ta wizyta została anulowana, zanim pobrano jakąkolwiek płatność."
+    },
+    "serviceLink": "O tym zabiegu",
+    "helpTitle": "Chcesz zmienić lub odwołać wizytę?",
+    "helpBody": "Skontaktuj się z gabinetem, a wspólnie znajdziemy inny termin."
+  },
+  "admin": {
+    "eyebrow": "Administracja",
+    "title": "Panel gabinetu",
+    "lead": "Zalogowano jako {name}. Narzędzia administracyjne pojawią się później.",
+    "loading": "Wczytywanie…"
+  },
+  "booking": {
+    "metaTitle": "Rezerwacja: {name} · Nil Dental Studio",
+    "back": "Wróć do: {name}",
+    "eyebrow": "Umów wizytę",
+    "lead": "Wybierz dzień i godzinę rozpoczęcia, sprawdź podsumowanie, a następnie zapłać bezpiecznie przez Stripe.",
+    "loading": "Wczytywanie wolnych terminów…",
+    "daysLabel": "Wybierz dzień",
+    "timesLabel": "Wolne godziny: {date}",
+    "periods": {
+      "morning": "Rano",
+      "afternoon": "Po południu",
+      "evening": "Wieczorem"
+    },
+    "noTimes": "W tym dniu nie ma wolnych terminów. Wybierz inny dzień.",
+    "closed": "Nieczynne",
+    "summaryTitle": "Twoja wizyta",
+    "serviceLabel": "Zabieg",
+    "dayLabel": "Dzień",
+    "timeLabel": "Godzina",
+    "timeNotChosen": "Jeszcze nie wybrano",
+    "durationLabel": "Czas trwania",
+    "totalLabel": "Razem",
+    "submit": "Zarezerwuj i zapłać",
+    "chooseTimeHint": "Wybierz godzinę, aby kontynuować.",
+    "holdNote": "Termin czeka na Ciebie przez 30 minut, na czas płatności. Całą kwotę płacisz z góry.",
+    "pending": "Otwieranie płatności…",
+    "checkoutItem": "Wizyta w Nil Dental Studio · {when}",
+    "errors": {
+      "invalid": "Nie udało się zarezerwować tego terminu. Wybierz ponownie.",
+      "unavailable": "Tego zabiegu nie można obecnie zarezerwować online.",
+      "slotTaken": "Przepraszamy, ten termin został właśnie zajęty. Wybierz inny.",
+      "paymentUnavailable": "Nie udało się otworzyć strony płatności. Spróbuj ponownie za chwilę."
+    }
+  },
+  "notFound": {
+    "metaTitle": "Nie znaleziono strony · Nil Dental Studio",
+    "title": "Nie znaleziono strony",
+    "lead": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
+    "home": "Przejdź na stronę główną"
   }
 }

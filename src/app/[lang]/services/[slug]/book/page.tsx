@@ -79,7 +79,7 @@ async function BookingSlots({
   dict: Dictionary["booking"];
 }) {
   await requireUser(locale, `/services/${slug}/book`);
-  const [{ date: requested }, service, week] = await Promise.all([
+  const [{ date: requested, start }, service, week] = await Promise.all([
     searchParams,
     getBookableService(slug),
     getWorkingHours(),
@@ -114,6 +114,8 @@ async function BookingSlots({
         slug={slug}
         heading={fill(dict.timesLabel, { date: day })}
         slots={slots}
+        // ?start= is only a preselection (kept across the language switch); the action re-validates it.
+        initialStart={typeof start === "string" ? start : null}
         summary={{
           service: serviceName,
           day,

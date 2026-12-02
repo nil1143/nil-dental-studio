@@ -16,7 +16,7 @@ export function Logo({ dict }: { dict: Dictionary["common"]["logo"] }) {
         />
       </svg>
       <span className="flex flex-col">
-        <span className="font-display text-h3 leading-none">{dict.name}</span>
+        <span className="font-medium text-h3 leading-none tracking-widest">{dict.name}</span>
         <span className="mt-1 text-[0.625rem] leading-none font-medium tracking-[0.2em] text-ink-muted uppercase">
           {dict.descriptor}
         </span>
