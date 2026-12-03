@@ -5,9 +5,13 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { db } from "../db";
 import * as authSchema from "../db/schema/auth";
 
-// Secret and base URL come from BETTER_AUTH_SECRET / BETTER_AUTH_URL.
+// The secret comes from BETTER_AUTH_SECRET.
 export const auth = betterAuth({
   appName: "Nil Dental Studio",
+  // Explicit, never inferred from the request's Host. Its origin is the only one trusted for
+  // cookies, CSRF/origin checks and redirects: the browser talks to /api/auth on the same site.
+  baseURL: process.env.BETTER_AUTH_URL,
+  trustedOrigins: [],
   // Neon HTTP has no transactions; the adapter only uses them when `transaction: true`.
   database: drizzleAdapter(db, { provider: "pg", schema: authSchema }),
   emailAndPassword: { enabled: true, autoSignIn: true },

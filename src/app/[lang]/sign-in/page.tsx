@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { AuthPage } from "@/components/auth/auth-page";
-import { getDictionary, getLocale } from "@/i18n/dictionaries";
-import { localeAlternates } from "@/i18n/locale-paths";
+import { getDictionary } from "@/i18n/dictionaries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [locale, { auth }] = await Promise.all([getLocale(), getDictionary()]);
-  return { title: auth.signIn.metaTitle, alternates: localeAlternates(locale, "/sign-in") };
+  const { auth } = await getDictionary();
+  // A form, not content: kept out of search results like the other signed-in pages.
+  return { title: auth.signIn.metaTitle, robots: { index: false } };
 }
 
 export default function SignInPage() {

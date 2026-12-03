@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Logo } from "@/components/logo";
 import { SiteNav, SiteNavView } from "@/components/site-nav";
-import type { Locale } from "@/i18n/config";
+import { langIfOther, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { FEATURED_SERVICES, getServices } from "@/lib/services";
 
@@ -13,7 +13,7 @@ export async function SiteHeader({ locale, dict }: { locale: Locale; dict: Dicti
     locale,
     dict: dict.nav,
     bookVisit: dict.bookVisit,
-    services: services.slice(0, FEATURED_SERVICES).map(({ slug, name }) => ({ slug, name })),
+    services: services.slice(0, FEATURED_SERVICES).map(({ slug, name, textLocale }) => ({ slug, name, lang: langIfOther(textLocale, locale) })),
   };
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">

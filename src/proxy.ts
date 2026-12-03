@@ -10,13 +10,16 @@ function preferredLocale(header: string | null): Locale {
       const [tag, q] = part.trim().split(";q=");
       return { base: tag.toLowerCase().split("-")[0], q: q ? Number(q) : 1 };
     })
+    // q=0 means "not acceptable"; an unparseable q (NaN) is dropped too.
+    .filter((l) => l.q > 0)
     .sort((a, b) => b.q - a.q);
   const match = ranked.find((l) => hasLocale(l.base));
   return match ? (match.base as Locale) : defaultLocale;
 }
 
-// /{locale}/account/**, /{locale}/admin/** and /{locale}/services/{slug}/book need a signed-in user.
-const protectedPath = new RegExp(`^/(${locales.join("|")})/(account|admin|services/[^/]+/book)(/|$)`);
+// /{locale}/account/** and /{locale}/services/{slug}/book need a signed-in user. /admin is left out on
+// purpose: signed out or not, a non-admin gets its 404 page, never a sign-in redirect that reveals it.
+const protectedPath = new RegExp(`^/(${locales.join("|")})/(account|services/[^/]+/book)(/|$)`);
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

@@ -116,8 +116,9 @@ async function createCheckoutSession(a: {
       customer_email: a.email,
       locale: a.locale,
       expires_at: Math.floor(a.expiresAt.getTime() / 1000),
-      success_url: `${env.APP_URL}/api/checkout/return?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${env.APP_URL}/api/checkout/cancel?appointment=${a.id}`,
+      // `locale` only picks the fallback page's language when the routes can't read the row.
+      success_url: `${env.APP_URL}/api/checkout/return?session_id={CHECKOUT_SESSION_ID}&locale=${a.locale}`,
+      cancel_url: `${env.APP_URL}/api/checkout/cancel?appointment=${a.id}&locale=${a.locale}`,
       integration_identifier: INTEGRATION_IDENTIFIER,
     },
     { idempotencyKey: `checkout-${a.id}` },
@@ -149,8 +150,8 @@ export async function fulfillCheckoutSession(
     session.currency !== "pln" ||
     session.amount_total !== row.priceCents
   ) {
-    console.error(`checkout: session ${session.id} does not match appointment ${row.id}`);
-    return null;
+    // Fail loudly (the webhook answers 500, Stripe retries and flags it) rather than drop a payment.
+    throw new Error(`checkout: session ${session.id} does not match appointment ${row.id}`);
   }
 
   if (session.payment_status !== "paid") {
@@ -172,8 +173,11 @@ export async function fulfillCheckoutSession(
 
   // Paid after the hold was released (payment just before expiry, webhook and return both late).
   if (current?.status === "expired" && !current.stripePaymentIntentId) {
+    // Holds that ran out still count for the EXCLUDE constraint; they must not cost this patient the slot.
+    await releaseStaleHolds(row.startsAt, row.endsAt, new Date());
     try {
       if (await reconfirmExpiredAppointment(row.id, session.id, paymentIntentId)) {
+        // This caller won the flip too: the same one-time side effects belong here as above.
         return { locale, outcome: "confirmed" };
       }
     } catch (error) {
@@ -182,10 +186,11 @@ export async function fulfillCheckoutSession(
   }
   if ((await getAppointmentById(row.id))?.status === "confirmed") return { locale, outcome: "confirmed" };
 
-  // The slot went to someone else: give the money back. The idempotency key makes concurrent
-  // callers share one refund; a later retry finds the charge already refunded.
-  await refundPayment(row.id, paymentIntentId);
+  // The slot went to someone else: give the money back. Mark the row first: once its PaymentIntent
+  // is set it can never be re-confirmed, so a retry after a failure here only repeats the refund. The
+  // idempotency key makes concurrent callers share one refund; a later retry finds it already refunded.
   await markExpiredAppointmentRefunded(row.id, paymentIntentId);
+  await refundPayment(row.id, paymentIntentId);
   return { locale, outcome: "refunded" };
 }
 

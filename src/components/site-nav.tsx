@@ -7,7 +7,8 @@ import { localeNames, locales, type Locale } from "@/i18n/config";
 import { switchLocale } from "@/i18n/locale-paths";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-type NavService = { slug: string; name: string };
+// `lang` is set when the name fell back to another locale's text.
+type NavService = { slug: string; name: string; lang?: Locale };
 
 type SiteNavProps = {
   locale: Locale;
@@ -76,8 +77,8 @@ export function SiteNavView({ locale, dict, bookVisit, services, pathname }: Sit
   };
   const current = (path: string) => (pathname === path ? "page" : undefined);
   const serviceLinks = [
-    { href: href.services, label: dict.allServices },
-    ...services.map((s) => ({ href: `${href.services}/${s.slug}`, label: s.name })),
+    { href: href.services, label: dict.allServices, lang: undefined },
+    ...services.map((s) => ({ href: `${href.services}/${s.slug}`, label: s.name, lang: s.lang })),
   ];
 
   return (
@@ -111,6 +112,7 @@ export function SiteNavView({ locale, dict, bookVisit, services, pathname }: Sit
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    lang={link.lang}
                     aria-current={current(link.href)}
                     onClick={close}
                     className="nav-link block px-6 py-3 whitespace-nowrap"
@@ -173,7 +175,13 @@ export function SiteNavView({ locale, dict, bookVisit, services, pathname }: Sit
               <ul className="mt-1">
                 {serviceLinks.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} aria-current={current(link.href)} onClick={close} className="nav-link flex min-h-11 items-center pl-4">
+                    <Link
+                      href={link.href}
+                      lang={link.lang}
+                      aria-current={current(link.href)}
+                      onClick={close}
+                      className="nav-link flex min-h-11 items-center pl-4"
+                    >
                       {link.label}
                     </Link>
                   </li>

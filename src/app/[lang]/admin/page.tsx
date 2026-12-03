@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SectionHeading } from "@/components/section-heading";
-import { getDictionary, getLocale } from "@/i18n/dictionaries";
-import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { requireAdmin } from "@/lib/session";
@@ -12,18 +11,18 @@ export const metadata: Metadata = { robots: { index: false } };
 
 // The shell holds no admin content; everything admin renders after requireAdmin() inside <Suspense>.
 export default async function AdminPage() {
-  const [locale, { admin }] = await Promise.all([getLocale(), getDictionary()]);
+  const { admin } = await getDictionary();
   return (
     <div className="shell pt-10 pb-(--section-space) md:pt-16">
       <Suspense fallback={<p className="text-ink-muted">{admin.loading}</p>}>
-        <AdminHome locale={locale} dict={admin} />
+        <AdminHome dict={admin} />
       </Suspense>
     </div>
   );
 }
 
-async function AdminHome({ locale, dict }: { locale: Locale; dict: Dictionary["admin"] }) {
-  const user = await requireAdmin(locale, "/admin");
+async function AdminHome({ dict }: { dict: Dictionary["admin"] }) {
+  const user = await requireAdmin();
   return (
     <SectionHeading
       as="h1"

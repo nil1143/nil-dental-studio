@@ -32,6 +32,8 @@ function toService({ service, fallback, localized }: Awaited<ReturnType<typeof s
     slug: service.slug,
     durationMinutes: service.durationMinutes,
     priceCents: service.priceCents,
+    // The locale the text is in: the requested one, or the default when it fell back (see langIfOther).
+    textLocale: text.locale,
     name: text.name,
     description: text.description,
     details: text.details,
