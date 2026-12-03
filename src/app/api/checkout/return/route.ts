@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale } from "@/i18n/config";
+import { defaultLocale, hasLocale } from "@/i18n/config";
 import { fulfillCheckoutSession } from "@/lib/checkout";
 import { env } from "@/lib/env";
 import { describeError } from "@/lib/log-error";
@@ -13,8 +13,12 @@ import { describeError } from "@/lib/log-error";
 const SESSION_ID = /^cs_test_\w+$/;
 
 export async function GET(request: NextRequest) {
-  const sessionId = request.nextUrl.searchParams.get("session_id") ?? "";
-  let target = `/${defaultLocale}/account?booking=processing`;
+  const { searchParams } = request.nextUrl;
+  const sessionId = searchParams.get("session_id") ?? "";
+  const requested = searchParams.get("locale") ?? "";
+  // The row's locale wins below; this one only localizes the fallback.
+  const fallbackLocale = hasLocale(requested) ? requested : defaultLocale;
+  let target = `/${fallbackLocale}/account?booking=processing`;
   if (SESSION_ID.test(sessionId)) {
     try {
       const result = await fulfillCheckoutSession(sessionId);

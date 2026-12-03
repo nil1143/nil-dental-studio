@@ -45,6 +45,8 @@ export const appointments = pgTable(
     check("appointments_valid_range", sql`${t.endsAt} > ${t.startsAt}`),
     check("appointments_price_positive", sql`${t.priceCents} > 0`),
     check("appointments_pending_has_hold", sql`${t.status} <> 'pending' OR ${t.holdExpiresAt} IS NOT NULL`),
+    // Set only once money arrived, so never on a hold that is still unpaid.
+    check("appointments_pending_unpaid", sql`${t.status} <> 'pending' OR ${t.stripePaymentIntentId} IS NULL`),
     index("appointments_user_starts_idx").on(t.userId, t.startsAt),
   ],
 );

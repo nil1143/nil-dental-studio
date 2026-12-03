@@ -2,6 +2,7 @@ import { relations, sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  index,
   integer,
   pgEnum,
   pgTable,
@@ -90,5 +91,9 @@ export const blockedTimes = pgTable(
     startsAt: timestamp({ withTimezone: true }).notNull(),
     endsAt: timestamp({ withTimezone: true }).notNull(),
   },
-  (t) => [check("blocked_times_valid_range", sql`${t.endsAt} > ${t.startsAt}`)],
+  (t) => [
+    check("blocked_times_valid_range", sql`${t.endsAt} > ${t.startsAt}`),
+    // Serves the slot query's overlap test: same '[)' range expression as in src/lib/appointments.ts.
+    index("blocked_times_range_idx").using("gist", sql`tstzrange(${t.startsAt}, ${t.endsAt}, '[)')`),
+  ],
 );

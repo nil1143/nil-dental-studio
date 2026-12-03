@@ -1,11 +1,11 @@
 import "server-only";
-import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lt, lte, or, type SQL } from "drizzle-orm";
-import { alias } from "drizzle-orm/pg-core";
+import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lte, or, sql, type SQL } from "drizzle-orm";
+import { alias, type AnyPgColumn } from "drizzle-orm/pg-core";
 import { db } from "@/db";
 import { appointments } from "@/db/schema/booking";
 import { blockedTimes, serviceTranslations, services } from "@/db/schema/clinic";
-import { defaultLocale, type Locale } from "@/i18n/config";
-import { availableStarts } from "./availability";
+import { defaultLocale, langIfOther, type Locale } from "@/i18n/config";
+import { availableStarts, isWithinBookingWindow } from "./availability";
 import { addClinicDays, clinicTimeToInstant, type ClinicDate } from "./clinic-time";
 import { getWorkingHours } from "./working-hours";
 
@@ -35,14 +35,21 @@ export type BookableService = NonNullable<Awaited<ReturnType<typeof getBookableS
 const holdsSlot = (now: Date) =>
   or(eq(appointments.status, "confirmed"), and(eq(appointments.status, "pending"), gt(appointments.holdExpiresAt, now)));
 
-const overlaps = (startsAt: Date, endsAt: Date) =>
-  and(lt(appointments.startsAt, endsAt), gt(appointments.endsAt, startsAt));
+/*
+ * Half-open [start, end) ranges that intersect. Written as the same tstzrange expression as the gist
+ * indexes (the EXCLUDE constraint's on appointments, blocked_times_range_idx) so they can serve it.
+ */
+const rangeOverlaps = (columns: { startsAt: AnyPgColumn; endsAt: AnyPgColumn }, startsAt: Date, endsAt: Date) =>
+  sql`tstzrange(${columns.startsAt}, ${columns.endsAt}, '[)') && tstzrange(${startsAt.toISOString()}::timestamptz, ${endsAt.toISOString()}::timestamptz, '[)')`;
+
+const overlaps = (startsAt: Date, endsAt: Date) => rangeOverlaps(appointments, startsAt, endsAt);
 
 /**
  * Start times that can be booked for the service on a clinic date. The same function feeds the slot
  * list and re-validates the start inside the booking action, so both apply identical rules.
  */
 export async function getBookableStarts(service: Pick<BookableService, "durationMinutes">, date: ClinicDate, now: Date) {
+  if (!isWithinBookingWindow(date, now)) return [];
   // Midnight is never inside Warsaw's DST gap (02:00–03:00), so both conversions succeed.
   const dayStart = clinicTimeToInstant(date, "00:00");
   const dayEnd = clinicTimeToInstant(addClinicDays(date, 1), "00:00");
@@ -51,7 +58,7 @@ export async function getBookableStarts(service: Pick<BookableService, "duration
     db
       .select({ startsAt: blockedTimes.startsAt, endsAt: blockedTimes.endsAt })
       .from(blockedTimes)
-      .where(and(lt(blockedTimes.startsAt, dayEnd), gt(blockedTimes.endsAt, dayStart))),
+      .where(rangeOverlaps(blockedTimes, dayStart, dayEnd)),
     db
       .select({ startsAt: appointments.startsAt, endsAt: appointments.endsAt })
       .from(appointments)
@@ -133,6 +140,7 @@ export async function getAppointmentById(appointmentId: string) {
       status: appointments.status,
       locale: appointments.locale,
       startsAt: appointments.startsAt,
+      endsAt: appointments.endsAt,
       priceCents: appointments.priceCents,
       stripeCheckoutSessionId: appointments.stripeCheckoutSessionId,
       stripePaymentIntentId: appointments.stripePaymentIntentId,
@@ -184,7 +192,10 @@ export async function reconfirmExpiredAppointment(appointmentId: string, session
   return rows.length === 1;
 }
 
-/** Records the refunded payment on an expired row, so it is never re-confirmed or refunded again. */
+/**
+ * Records a late payment that is being refunded, before the refund is made, so the row can never be
+ * re-confirmed afterwards; a retry only repeats the (idempotent) refund.
+ */
 export async function markExpiredAppointmentRefunded(appointmentId: string, paymentIntentId: string) {
   await db
     .update(appointments)
@@ -249,12 +260,16 @@ function selectPatientAppointments(userId: string, locale: Locale, now: Date, na
     .$dynamic();
 }
 
-function toPatientAppointment({
-  localizedName,
-  fallbackName,
-  ...row
-}: Awaited<ReturnType<typeof selectPatientAppointments>>[number]) {
-  return { ...row, serviceName: localizedName ?? fallbackName ?? "" };
+function toPatientAppointment(
+  { localizedName, fallbackName, ...row }: Awaited<ReturnType<typeof selectPatientAppointments>>[number],
+  locale: Locale,
+) {
+  return {
+    ...row,
+    serviceName: localizedName ?? fallbackName ?? "",
+    // `lang` for the name when it fell back to the default locale's text.
+    serviceNameLang: localizedName === null ? langIfOther(defaultLocale, locale) : undefined,
+  };
 }
 
 export type PatientAppointment = ReturnType<typeof toPatientAppointment>;
@@ -265,11 +280,11 @@ export async function getPatientAppointments(userId: string, locale: Locale, now
     desc(appointments.startsAt),
     asc(appointments.id),
   );
-  return rows.map(toPatientAppointment);
+  return rows.map((row) => toPatientAppointment(row, locale));
 }
 
 /** One of the patient's own appointments, or null when it does not exist or belongs to someone else. */
 export async function getPatientAppointment(userId: string, appointmentId: string, locale: Locale, now: Date) {
   const [row] = await selectPatientAppointments(userId, locale, now, eq(appointments.id, appointmentId)).limit(1);
-  return row ? toPatientAppointment(row) : null;
+  return row ? toPatientAppointment(row, locale) : null;
 }

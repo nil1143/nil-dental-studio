@@ -9,7 +9,8 @@ import pl from "./dictionaries/pl.json";
  */
 function leaves(value: unknown, path = ""): string[] {
   if (typeof value === "string") {
-    const placeholders = [...value.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+    // `{name}` and the variable of a plural block, `{count, plural, …}` (its branches differ by language).
+    const placeholders = [...new Set([...value.matchAll(/\{(\w+)(?:\}|, plural,)/g)].map((m) => m[1]))].sort();
     return [`${path} {${placeholders.join(",")}}`];
   }
   if (Array.isArray(value)) return value.flatMap((item, i) => leaves(item, `${path}[${i}]`));

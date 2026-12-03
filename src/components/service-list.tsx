@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Locale } from "@/i18n/config";
+import { langIfOther, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { formatPrice } from "@/lib/format";
@@ -26,7 +26,7 @@ export async function ServiceList({
         >
           {/* Decorative: the title names the service. One pictogram per slug in public/services/. */}
           <Image src={`/services/${service.slug}.svg`} alt="" width={56} height={56} className="mb-6" />
-          <h3>
+          <h3 lang={langIfOther(service.textLocale, locale)}>
             {/* Stretched link: the whole card is the click target, the title is its accessible name. */}
             <Link
               href={`/${locale}/services/${service.slug}`}
@@ -35,7 +35,9 @@ export async function ServiceList({
               {service.name}
             </Link>
           </h3>
-          <p className="mt-3 flex-1 text-ink-muted">{service.description}</p>
+          <p lang={langIfOther(service.textLocale, locale)} className="mt-3 flex-1 text-ink-muted">
+            {service.description}
+          </p>
           <dl className="mt-7 flex items-baseline justify-between border-t border-line pt-5 text-small">
             <div>
               <dt className="sr-only">{dict.durationLabel}</dt>

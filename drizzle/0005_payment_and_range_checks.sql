@@ -1,0 +1,2 @@
+CREATE INDEX "blocked_times_range_idx" ON "blocked_times" USING gist (tstzrange("starts_at", "ends_at", '[)'));--> statement-breakpoint
+ALTER TABLE "appointments" ADD CONSTRAINT "appointments_pending_unpaid" CHECK ("appointments"."status" <> 'pending' OR "appointments"."stripe_payment_intent_id" IS NULL);

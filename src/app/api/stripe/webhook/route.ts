@@ -12,9 +12,11 @@ import { getStripe } from "@/lib/stripe";
  */
 export async function POST(request: Request) {
   const body = await request.text();
+  // Outside the try: a missing key is a server error, not an invalid signature.
+  const stripe = getStripe();
   let event: Stripe.Event;
   try {
-    event = getStripe().webhooks.constructEvent(
+    event = stripe.webhooks.constructEvent(
       body,
       request.headers.get("stripe-signature") ?? "",
       env.STRIPE_WEBHOOK_SECRET,

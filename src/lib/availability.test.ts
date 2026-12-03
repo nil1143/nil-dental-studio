@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { availableStarts, SLOT_STEP_MINUTES, type BusyRange, type DayHours } from "./availability";
+import {
+  availableStarts,
+  BOOKING_WINDOW_DAYS,
+  isWithinBookingWindow,
+  SLOT_STEP_MINUTES,
+  type BusyRange,
+  type DayHours,
+} from "./availability";
 import { clinicTimeToInstant, toClinicWallClock } from "./clinic-time";
 
 // Seed hours (src/db/seed.ts): Sunday closed.
@@ -93,5 +100,22 @@ describe("availableStarts", () => {
     assert.throws(() => starts({ durationMinutes: 0 }), RangeError);
     assert.throws(() => starts({ durationMinutes: 1.5 }), RangeError);
     assert.throws(() => starts({ week: seedWeek.filter((d) => d.dayOfWeek !== 2) }), RangeError);
+  });
+});
+
+describe("isWithinBookingWindow", () => {
+  // 23:30 UTC on 30 Nov is already 1 Dec in Warsaw, so the window starts on the clinic date.
+  const now = new Date("2026-11-30T23:30:00Z");
+
+  test("today through the last day of the window", () => {
+    assert.equal(BOOKING_WINDOW_DAYS, 14);
+    assert.equal(isWithinBookingWindow("2026-12-01", now), true);
+    assert.equal(isWithinBookingWindow("2026-12-14", now), true);
+  });
+
+  test("past dates and dates beyond the window", () => {
+    assert.equal(isWithinBookingWindow("2026-11-30", now), false);
+    assert.equal(isWithinBookingWindow("2026-12-15", now), false);
+    assert.equal(isWithinBookingWindow("2027-12-01", now), false);
   });
 });

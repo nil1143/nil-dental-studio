@@ -30,9 +30,12 @@ export async function requireUser(locale: Locale, path: `/${string}`): Promise<S
   return user;
 }
 
-/** Signed-in admin. Anyone else gets the 404 page, so the admin area is not advertised. */
-export async function requireAdmin(locale: Locale, path: `/${string}`): Promise<SessionUser> {
-  const user = await requireUser(locale, path);
-  if (user.role !== "admin") notFound();
+/**
+ * Signed-in admin. Anyone else, signed out included, gets the 404 page, so the admin area is not
+ * advertised (no sign-in redirect either; an admin signs in first, then opens it).
+ */
+export async function requireAdmin(): Promise<SessionUser> {
+  const user = await getSessionUser();
+  if (user?.role !== "admin") notFound();
   return user;
 }

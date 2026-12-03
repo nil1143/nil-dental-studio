@@ -38,7 +38,7 @@ export function AppointmentList({
                 className="card relative grid gap-2 p-5 transition-colors duration-200 has-[a:hover]:border-line-strong has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-primary sm:grid-cols-[1fr_auto] sm:items-baseline md:p-6"
               >
                 <div>
-                  <p className="item-title">
+                  <p lang={a.serviceNameLang} className="item-title">
                     {/* Stretched link: the whole card opens the detail view; the service names it. */}
                     <Link
                       href={`/${locale}/account/appointments/${a.id}`}

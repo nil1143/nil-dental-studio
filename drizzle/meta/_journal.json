@@ -36,6 +36,20 @@
       "when": 1795959255102,
       "tag": "0004_appointments_no_overlap",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796334471470,
+      "tag": "0005_payment_and_range_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796334474143,
+      "tag": "0006_user_role_check",
+      "breakpoints": true
     }
   ]
 }

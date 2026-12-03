@@ -76,7 +76,7 @@ async function AppointmentDetails({
     <>
       <header className="mt-10">
         <p className="eyebrow">{t.eyebrow}</p>
-        <h1 id="appointment-title" className="mt-4">
+        <h1 id="appointment-title" lang={appointment.serviceNameLang} className="mt-4">
           {appointment.serviceName}
         </h1>
         <Link href={`/${locale}/services/${appointment.serviceSlug}`} className="link mt-4 inline-block text-small">

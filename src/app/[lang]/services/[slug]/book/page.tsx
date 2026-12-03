@@ -4,18 +4,16 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TimePicker, type Period } from "@/components/booking/time-picker";
 import { SectionHeading } from "@/components/section-heading";
-import type { Locale } from "@/i18n/config";
+import { langIfOther, type Locale } from "@/i18n/config";
 import { getDictionary, getLocale, type Dictionary } from "@/i18n/dictionaries";
 import { fill } from "@/i18n/fill";
 import { getBookableService, getBookableStarts } from "@/lib/appointments";
+import { BOOKING_WINDOW_DAYS } from "@/lib/availability";
 import { addClinicDays, isClinicDate, isoDayOfWeek, toClinicWallClock } from "@/lib/clinic-time";
 import { formatClinicDate, formatClinicDateParts, formatClockTime, formatPrice } from "@/lib/format";
 import { getService, getServiceSlugs } from "@/lib/services";
 import { requireUser } from "@/lib/session";
 import { getWorkingHours } from "@/lib/working-hours";
-
-// How far ahead a patient can book online.
-const BOOKING_WINDOW_DAYS = 14;
 
 type Props = PageProps<"/[lang]/services/[slug]/book">;
 
@@ -45,7 +43,13 @@ export default async function BookPage({ params, searchParams }: Props) {
           {fill(t.back, { name: service.name })}
         </Link>
         <div className="mt-10">
-          <SectionHeading as="h1" id="booking-title" eyebrow={t.eyebrow} title={service.name} lead={t.lead} />
+          <SectionHeading
+            as="h1"
+            id="booking-title"
+            eyebrow={t.eyebrow} title={service.name}
+            titleLang={langIfOther(service.textLocale, locale)}
+            lead={t.lead}
+          />
         </div>
         {/* Session and availability are per request and uncached, so they stream in here. */}
         <Suspense fallback={<p className="mt-10 text-ink-muted">{t.loading}</p>}>

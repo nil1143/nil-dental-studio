@@ -1,8 +1,8 @@
 /*
- * Idempotent sample data: `npm run db:seed` (after `db:migrate`). Safe to run repeatedly.
+ * Idempotent sample data: `npm run db:seed` (after `db:migrate`). Safe to run repeatedly; it only adds.
  * Prices, durations and hours are invented. Every service has one complete text row per locale.
  */
-import { eq, sql } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { db } from "./index";
 import { locales, type Locale } from "../i18n/config";
 import { serviceTranslations, services, workingHours } from "./schema/clinic";
@@ -327,50 +327,50 @@ const seedHours: { dayOfWeek: number; opens: string | null; closes: string | nul
   { dayOfWeek: 7, opens: null, closes: null },
 ];
 
+const updateDay = ({ dayOfWeek, opens, closes }: (typeof seedHours)[number]) =>
+  db
+    .update(workingHours)
+    .set({ opens, closes })
+    .where(eq(workingHours.dayOfWeek, dayOfWeek))
+    .returning({ dayOfWeek: workingHours.dayOfWeek });
+
+/*
+ * Insert-only: rows that already exist are left as they are, so re-seeding never overwrites what the
+ * clinic changed. Missing services and translations are added; opening hours are filled only while
+ * every day is still closed (a fresh database straight from migration 0001).
+ */
 async function main() {
-  const rows = await db
+  const inserted = await db
     .insert(services)
     .values(seedServices.map((s, i) => ({ ...s, sortOrder: (i + 1) * 10 })))
-    .onConflictDoUpdate({
-      target: services.slug,
-      set: {
-        durationMinutes: sql`excluded.duration_minutes`,
-        priceCents: sql`excluded.price_cents`,
-        sortOrder: sql`excluded.sort_order`,
-      },
-    })
-    .returning({ id: services.id, slug: services.slug });
+    .onConflictDoNothing({ target: services.slug })
+    .returning({ id: services.id });
+  const rows = await db
+    .select({ id: services.id, slug: services.slug })
+    .from(services)
+    .where(inArray(services.slug, seedServices.map((s) => s.slug)));
   const idBySlug = new Map(rows.map((r) => [r.slug, r.id]));
 
-  // The 7 working_hours rows already exist (migration 0001); they are only ever updated.
-  const [translations, ...hours] = await db.batch([
-    db
-      .insert(serviceTranslations)
-      .values(
-        seedServices.flatMap((s) => locales.map((locale) => ({ serviceId: idBySlug.get(s.slug)!, locale, ...s[locale] }))),
-      )
-      .onConflictDoUpdate({
-        target: [serviceTranslations.serviceId, serviceTranslations.locale],
-        set: {
-          name: sql`excluded.name`,
-          description: sql`excluded.description`,
-          details: sql`excluded.details`,
-          expect: sql`excluded.expect`,
-        },
-      })
-      .returning({ serviceId: serviceTranslations.serviceId }),
-    ...seedHours.map(({ dayOfWeek, opens, closes }) =>
-      db
-        .update(workingHours)
-        .set({ opens, closes })
-        .where(eq(workingHours.dayOfWeek, dayOfWeek))
-        .returning({ dayOfWeek: workingHours.dayOfWeek }),
-    ),
-  ]);
+  const translations = await db
+    .insert(serviceTranslations)
+    .values(
+      seedServices.flatMap((s) => locales.map((locale) => ({ serviceId: idBySlug.get(s.slug)!, locale, ...s[locale] }))),
+    )
+    .onConflictDoNothing({ target: [serviceTranslations.serviceId, serviceTranslations.locale] })
+    .returning({ serviceId: serviceTranslations.serviceId });
 
-  const updatedDays = hours.flat().length;
-  if (updatedDays !== 7) throw new Error(`Expected 7 working_hours rows, updated ${updatedDays}. Run db:migrate first.`);
-  console.log(`Seeded ${rows.length} services, ${translations.length} translations, ${updatedDays} working days.`);
+  // The 7 working_hours rows already exist (migration 0001); they are only ever updated.
+  const week = await db.select({ opens: workingHours.opens }).from(workingHours);
+  if (week.length !== 7) throw new Error(`Expected 7 working_hours rows, found ${week.length}. Run db:migrate first.`);
+  let filledDays = 0;
+  if (week.every((day) => day.opens === null)) {
+    const [first, ...rest] = seedHours.map(updateDay);
+    const hours = await db.batch([first, ...rest]);
+    filledDays = hours.flat().length;
+  }
+  console.log(
+    `Added ${inserted.length} services, ${translations.length} translations, ${filledDays} working days (existing rows kept).`,
+  );
 }
 
 main().catch((error) => {

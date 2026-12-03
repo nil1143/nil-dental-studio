@@ -1,4 +1,11 @@
-import { clinicTimeToInstant, isClinicDate, isoDayOfWeek, type ClinicDate } from "./clinic-time";
+import {
+  addClinicDays,
+  clinicTimeToInstant,
+  isClinicDate,
+  isoDayOfWeek,
+  toClinicWallClock,
+  type ClinicDate,
+} from "./clinic-time";
 
 /*
  * Bookable start times for a service on a clinic date. Pure and advisory: the appointments EXCLUDE
@@ -10,6 +17,15 @@ import { clinicTimeToInstant, isClinicDate, isoDayOfWeek, type ClinicDate } from
 export const SLOT_STEP_MINUTES = 15;
 /** The earliest start offered is now + this lead time. */
 export const MIN_LEAD_MINUTES = 120;
+/** Bookable clinic dates: today and the following days, this many in all. */
+export const BOOKING_WINDOW_DAYS = 14;
+
+/** Whether a clinic date falls inside the booking window that starts on `now`'s clinic date. */
+export function isWithinBookingWindow(date: ClinicDate, now: Date): boolean {
+  const today = toClinicWallClock(now).date;
+  // ISO dates compare correctly as strings.
+  return date >= today && date <= addClinicDays(today, BOOKING_WINDOW_DAYS - 1);
+}
 
 const MINUTE = 60_000;
 
