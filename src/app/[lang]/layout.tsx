@@ -49,6 +49,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         >
           {dict.a11y.skipToContent}
         </a>
+        {/* Above the sticky header, so it scrolls away with the page. */}
+        <p className="bg-mist px-(--gutter) py-2 text-center text-small text-ink-muted">{dict.common.demoNotice}</p>
         <SiteHeader locale={locale} dict={dict.common} />
         <main id="main" className="flex-1">
           {children}

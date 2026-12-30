@@ -19,6 +19,7 @@
       "Sobota",
       "Niedziela"
     ],
+    "demoNotice": "Demo do portfolio: klinika jest fikcyjna, a płatności działają w trybie testowym.",
     "logo": {
       "name": "Nil",
       "descriptor": "Dental Studio"
@@ -202,7 +203,7 @@
       "metaTitle": "Załóż konto · Nil Dental Studio",
       "eyebrow": "Pacjenci",
       "title": "Załóż konto",
-      "lead": "Dzięki kontu umówisz i opłacisz wizytę, a wszystkie terminy będziesz mieć w jednym miejscu.",
+      "lead": "Dzięki kontu umówisz i opłacisz wizytę, a wszystkie terminy będziesz mieć w jednym miejscu. To demo: podaj zmyślone imię i dowolny zmyślony email z końcówką @example.com. Nie wysyłamy wiadomości.",
       "submit": "Załóż konto",
       "pending": "Zakładanie konta…",
       "switchPrompt": "Masz już konto?",
@@ -305,7 +306,7 @@
     "totalLabel": "Razem",
     "submit": "Zarezerwuj i zapłać",
     "chooseTimeHint": "Wybierz godzinę, aby kontynuować.",
-    "holdNote": "Termin czeka na Ciebie przez 30 minut, na czas płatności. Całą kwotę płacisz z góry.",
+    "holdNote": "Termin czeka na Ciebie przez 30 minut, na czas płatności. Całą kwotę płacisz z góry. Płatność testowa: karta 4242 4242 4242 4242, dowolna przyszła data ważności i dowolny CVC. Nie podawaj prawdziwej karty.",
     "pending": "Otwieranie płatności…",
     "checkoutItem": "Wizyta w Nil Dental Studio · {when}",
     "errors": {
