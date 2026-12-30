@@ -176,7 +176,7 @@ drizzle/                    SQL migrations, some written by hand
 
 ## Get Started
 
-You need Node.js 22.9 or newer, a Neon Postgres database and a Stripe account in
+You need Node.js 24, a Neon Postgres database and a Stripe account in
 test mode.
 
 **1. Install**

@@ -19,6 +19,7 @@
       "Saturday",
       "Sunday"
     ],
+    "demoNotice": "Portfolio demo: the clinic is fictional and payments run in test mode.",
     "logo": {
       "name": "Nil",
       "descriptor": "Dental Studio"
@@ -202,7 +203,7 @@
       "metaTitle": "Create an account · Nil Dental Studio",
       "eyebrow": "Patients",
       "title": "Create an account",
-      "lead": "An account lets you book, pay for and keep track of your visits.",
+      "lead": "An account lets you book, pay for and keep track of your visits. This is a demo: use a made-up name and any made-up email ending in @example.com. We send no emails.",
       "submit": "Create account",
       "pending": "Creating account…",
       "switchPrompt": "Already have an account?",
@@ -305,7 +306,7 @@
     "totalLabel": "Total",
     "submit": "Book and pay",
     "chooseTimeHint": "Choose a start time to continue.",
-    "holdNote": "We hold the time for you for 30 minutes while you pay. You pay the full price now.",
+    "holdNote": "We hold the time for you for 30 minutes while you pay. You pay the full price now. Test payment: card 4242 4242 4242 4242, any future expiry date and any CVC. Do not enter a real card.",
     "pending": "Opening payment…",
     "checkoutItem": "Visit at Nil Dental Studio · {when}",
     "errors": {
