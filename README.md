@@ -7,6 +7,12 @@ browse services and prices; signed-in patients pick a free time and pay for the
 visit through Stripe Checkout. Stripe runs in test mode only, and the clinic's
 prices, opening hours and contact details are invented.
 
+**[Live demo](https://nil-dental-studio.vercel.app)**: sign up with a made-up
+name and any made-up email ending in `@example.com` (no emails are sent), then
+pay with Stripe's test card `4242 4242 4242 4242`, any future expiry date and
+any CVC. Never enter a real card. The first page can take a moment to load,
+because the free database sleeps when idle.
+
 [![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue)](https://www.typescriptlang.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-336791)](https://neon.tech/)
