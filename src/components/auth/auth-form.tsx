@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -55,7 +55,6 @@ export function AuthForm({
   locale: Locale;
   dict: Dictionary["auth"];
 }) {
-  const router = useRouter();
   const rawNext = useSearchParams().get("next");
   const next = safeReturnPath(rawNext, locale);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<Field, string>>>({});
@@ -90,8 +89,9 @@ export function AuthForm({
       setPending(false);
       return;
     }
-    router.replace(next);
-    router.refresh();
+    // A full load, not router.replace: a link to a protected page was prefetched while signed out, so the
+    // router has its redirect to sign-in cached and would come straight back to this form.
+    window.location.replace(next);
   }
 
   // Keep the validated `next` when switching between sign-in and sign-up.
