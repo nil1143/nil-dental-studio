@@ -25,6 +25,7 @@ import type { BookingInput } from "./booking-input";
 import { toClinicWallClock } from "./clinic-time";
 import { env } from "./env";
 import { formatVisitTime } from "./format";
+import { refundLatePayment } from "./late-payment";
 import { getStripe } from "./stripe";
 
 /*
@@ -184,14 +185,16 @@ export async function fulfillCheckoutSession(
       if (!isSlotTaken(error)) throw error;
     }
   }
-  if ((await getAppointmentById(row.id))?.status === "confirmed") return { locale, outcome: "confirmed" };
 
-  // The slot went to someone else: give the money back. Mark the row first: once its PaymentIntent
-  // is set it can never be re-confirmed, so a retry after a failure here only repeats the refund. The
-  // idempotency key makes concurrent callers share one refund; a later retry finds it already refunded.
-  await markExpiredAppointmentRefunded(row.id, paymentIntentId);
-  await refundPayment(row.id, paymentIntentId);
-  return { locale, outcome: "refunded" };
+  // The slot went to someone else: give the money back, unless another caller confirmed the visit
+  // meanwhile. The idempotency key makes concurrent callers share one refund; a later retry finds it
+  // already refunded.
+  const outcome = await refundLatePayment({
+    markRefunded: () => markExpiredAppointmentRefunded(row.id, paymentIntentId),
+    isConfirmed: async () => (await getAppointmentById(row.id))?.status === "confirmed",
+    refund: () => refundPayment(row.id, paymentIntentId),
+  });
+  return { locale, outcome };
 }
 
 async function refundPayment(appointmentId: string, paymentIntentId: string) {
