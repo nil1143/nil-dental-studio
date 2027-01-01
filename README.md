@@ -248,14 +248,16 @@ migrations, including the double-booking constraint.
 npm test
 ```
 
-48 unit tests run without a database, network or browser. They cover:
+51 unit tests run without a database, network or browser. They cover:
 
 - time conversion, including both clock-change days
 - free start times: opening hours, blocked times, lead time and booking window
 - booking form validation, including ignoring a price sent by the browser
 - how visits are sorted and which payment status they show
+- when a late payment is refunded and when the visit is kept
 - translations: both languages must have the same keys and placeholders
 - language switching and `hreflang` links
 - error summaries that leave out the original message
 
-The payment flow and the database constraint have no automated tests yet.
+The rest of the payment flow and the database constraint have no automated tests
+yet.

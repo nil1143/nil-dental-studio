@@ -194,13 +194,16 @@ export async function reconfirmExpiredAppointment(appointmentId: string, session
 
 /**
  * Records a late payment that is being refunded, before the refund is made, so the row can never be
- * re-confirmed afterwards; a retry only repeats the (idempotent) refund.
+ * re-confirmed afterwards; a retry only repeats the (idempotent) refund. True when the row is marked,
+ * also by an earlier attempt; false (say, the visit was confirmed meanwhile) means: do not refund.
  */
 export async function markExpiredAppointmentRefunded(appointmentId: string, paymentIntentId: string) {
-  await db
+  const rows = await db
     .update(appointments)
     .set({ stripePaymentIntentId: paymentIntentId })
-    .where(and(eq(appointments.id, appointmentId), inArray(appointments.status, ["expired", "cancelled"])));
+    .where(and(eq(appointments.id, appointmentId), inArray(appointments.status, ["expired", "cancelled"])))
+    .returning({ id: appointments.id });
+  return rows.length === 1;
 }
 
 /** A delayed payment method is still settling: keep holding the slot until the visit ends. */
